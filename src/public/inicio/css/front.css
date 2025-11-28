@@ -1,0 +1,469 @@
+/* NOTE: The styles were added inline because Prefixfree needs access to your styles and they must be inlined if they are on local disk! */
+/* Global Styles 
+20180726GC
+*/
+
+
+html,body {
+/* color:#FFC300; */
+color:white; 
+font-family: 'Arial', sans-serif;
+font-size:100%;
+height:100%;
+line-height:1.45;
+overflow-y: hidden; 
+}
+
+
+/* Content Styles */
+
+semitransparente {
+	background-color:rgba(0,0,0,.5);
+}
+
+#title_1 {
+	backface-visibility:hidden;
+	left:0;
+	perspective:1000;
+	width:100vw;
+    display: table-cell !important;
+    vertical-align: middle !important;
+}
+#title_1 h1 {
+font-family: 'Arial', sans-serif;
+font-size:2.5em; 
+padding:.5em .725em;
+}
+
+#content {
+background-color:#151515;
+padding:2em;
+position:relative;
+z-index:1;
+}
+
+#content p {
+font-size:1.25em;
+letter-spacing:.02em;
+margin-bottom:1.3em;
+}
+
+
+
+#loguito {
+   
+    height: 5.0rem;
+
+    animation: change_width_back 0.7s forwards;
+}
+#loguito:hover {
+    animation: change_width 0.7s forwards;
+}
+@keyframes change_width {
+    from {
+		height: 5.0rem;
+    }
+    to {
+		height: 7.0rem;
+    }
+}
+@keyframes change_width_back {
+    from {
+        height: 7.0rem;
+    }
+    to {
+        height: 5.0rem ;
+    }
+}
+
+
+   .cambiacolor {
+      
+      color:#003087;
+      -webkit-animation:colorchange 3s infinite alternate;
+      
+      
+    }
+
+    @-webkit-keyframes colorchange {
+      0% {
+        
+        color:  #FFC325;
+      }     
+      50% {
+        
+        color: #E67706;
+      }      
+      100% {
+        
+        color: #ffc72c;
+      }
+    }
+
+
+
+// Presentational stuff
+h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 99;
+  text-align: center;
+  font-family: Raleway, sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  background-color: rgba(255,255,255,.75);
+  box-shadow: 0 1em 2em -1em rgba(0,0,0,.5);
+  padding: 1em 2em;
+  line-height: 1.5;
+  
+  small {
+    display: block;
+    text-transform: lowercase;
+    font-size: .7em;
+    
+    &:first-child {
+      border-bottom: 1px solid rgba(0,0,0,.25);
+      padding-bottom: .5em;
+    }
+    
+    &:last-child {
+      border-top: 1px solid rgba(0,0,0,.25);
+      padding-top: .5em;
+    }
+  }
+}
+
+
+.modalDialog {
+    position: fixed;
+    font-family: Arial, Helvetica, sans-serif;
+    top: 5%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(28, 58, 84, 0.8);
+   /* z-index: 99999; */
+    opacity:0;
+    -webkit-transition: opacity 400ms ease-in;
+    -moz-transition: opacity 400ms ease-in;
+    transition: opacity 400ms ease-in;
+
+}
+.modalDialog:target {
+    opacity:1;
+    pointer-events: auto;
+} 
+.modalDialog > div {
+    width: 60%;
+    position: relative;
+    margin: 20% auto;
+    padding: 5px 20px 13px 20px;
+    border-radius: 10px;
+    background: #fff;
+	/*
+    background: -moz-linear-gradient(#fff, #d5ad3f);
+    background: -webkit-linear-gradient(#fff, #d5ad3f);
+    background: -o-linear-gradient(#fff, #d5ad3f);
+	*/
+}
+
+.modalDialog H1{
+	color: #636B6F;
+	word-wrap: normal;	
+}
+.modalDialog H2{
+	color: #636B6F;
+	word-wrap: normal;
+}
+.modalDialog H3{
+	color: #636B6F;
+	word-wrap: normal;
+}
+
+.modalDialog P{
+	color: #636B6F;
+}
+
+.cerrar {
+    background: #606061;
+    color: #FFFFFF;
+    line-height: 25px;
+    position: absolute;
+    right: -12px;
+    text-align: center;
+    top: -10px;
+    width: 24px;
+    text-decoration: none;
+    font-weight: bold;
+    -webkit-border-radius: 12px;
+    -moz-border-radius: 12px;
+    border-radius: 12px;
+    -moz-box-shadow: 1px 1px 3px #000;
+    -webkit-box-shadow: 1px 1px 3px #000;
+    box-shadow: 1px 1px 3px #000;
+}
+.cerrar:hover {
+    background: gray;
+}
+
+
+.wcptitulo a{
+  background: -webkit-linear-gradient(#fff, #888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size:1.2rem; 
+  text-align:center;
+  /* transition: all 500ms; */
+}
+
+
+.wcptitulo a:hover{
+		  background: -webkit-linear-gradient(#ffcf4a, #f09606);
+		  -webkit-background-clip: text;
+		  -webkit-text-fill-color: transparent;    
+}
+
+
+
+
+
+#selprovincias{
+/*	border-radius: 5px;
+	background: -webkit-linear-gradient(#fff,#ccc);
+	*/
+}
+#divbusqueda{
+	z-index: 111;
+	position: absolute;
+	margin-top: 10px;
+	/* margin-left: 140px; */
+	width: 100%;
+	text-align:center;
+}
+
+
+.gm-style-iw{
+	color:#000;
+}
+
+.select2-container{
+	width: 50vw !important;	
+	text-align:left;
+}
+
+.select2-selection__placeholder {
+	font-style:italic;
+	font-size:14px;
+	color:#555;
+}
+
+.select2-results__option{
+	color:#7a7a7a;
+
+}
+.select2-container--default .select2-selection--single{
+	background: -webkit-linear-gradient(top,#ffff,#ffc72c) !important;
+	background-image: linear-gradient(to bottom,white, #ffc72c) !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected]{
+	background-color:#1a3360 !important;
+}
+
+
+.img-thumbnail {
+    background-color: #FFC300;
+}
+
+.navbar-nav>li {
+	position: absolute;
+	font-family:Arial, 'Helvetica', sans-serif;
+	font-size: 14px;
+	line-height: 1.6;
+	letter-spacing: 1px;
+	font-weight: bold;
+	border-radius: 5px !important;
+    box-shadow: 0px 0px 0px 0px  inset;
+}
+
+span#spnUsuario {
+    font-family: arial;
+}
+
+#liRegistrate{
+    font-family: arial;	
+}
+
+a#spnUsuario {
+	margin-left: -95px;
+}
+
+li#lienviolink {
+    text-align: center;
+}
+
+.nav > li > a:focus, .nav > li > a:hover {
+    text-decoration: none;
+    background-color: #1D5494;
+	border-radius: 5px !important;
+    box-shadow: 0px 0px 0px 0px  inset;
+}
+
+.liNavegacion {
+    border-radius: 5px;
+}
+
+.navbar-nav > li > a, .navbar-default .navbar-text {
+    color: #254888;
+}
+
+.navbar-default .navbar-nav > .active > a, .navbar-default .navbar-nav > .active > a:focus, .navbar-default .navbar-nav > .active > a:hover {
+    color: #fff;
+    background-color: #1D5494;
+	border-radius: 5px !important;
+    box-shadow: 0px 0px 0px 0px  inset;
+}
+
+
+/* fuerza class container especialmente para el index.html */
+.container{
+    width:100% !important;
+    padding: 0 !important;
+    min-height: 96px;
+}
+
+.h4, h4 {
+
+    font-size: 18px !important;
+
+}
+
+.display-7 {
+
+    font-family: 'Arial', sans-serif;
+    font-size: 15px;
+
+}
+
+.btn{
+	margin-top:15px;
+	background-color: transparent !important;
+	border-radius:unset !important;
+	outline:0 !important;
+}
+
+@media(max-width:767px){
+	.btn {
+		font-size: 0.95rem !important;
+	}
+
+}
+
+
+
+
+@media(max-width:480px){
+	.btn {
+		font-size: 0.85rem !important;
+		margin-left:0px;
+		margin-right:0px;
+	}
+
+}
+
+@media(max-width:400px){
+	.btn {
+		font-size: 0.80rem !important;
+	}
+
+}
+
+@media(max-width:360px){
+	.btn {
+		font-size: 0.80rem !important;
+		margin-top:0px;
+	}
+	#app-navbar-collapse{
+		/*float:left !important;*/
+		margin-top:-15px !important;
+	}
+}
+
+
+
+.view-encabezados .views-row .views-field-field-image {
+    position: relative;
+    overflow: hidden;
+    height: 193px;
+}
+
+/*.imagen-home {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    background-image: url(../../../fondo.jpeg);
+}*/
+
+
+
+
+.btn:hover {
+	box-shadow: 0px 8px 0px 0px #254888;    
+}
+
+
+.pos-btn{
+	min-width: 144px;
+	text-align: right;
+	position: absolute;
+	right: 12px;
+	bottom: 8px;
+}
+
+.block-content p {
+	margin: 0px 0 0px;
+	padding-top: 1.5px;
+	letter-spacing: initial;
+}
+
+#div-barra-principal {
+	min-height: 94px;
+}
+
+
+
+
+.afip{
+	width:80px;
+	margin-left:5px; 
+	margin-top:35%;
+}
+
+
+@media(max-width:1600px){
+
+	.afip{
+		margin-top:20%;
+	}	
+}
+
+@media(max-width:1360px){
+
+	.afip{
+		margin-top:20%;
+	}	
+}
+
+
+@media(max-width:1440px){
+	body{
+		overflow-y: scroll;
+	}
+
+	.afip{
+		margin-top:25%;
+		margin-left:5px; 
+		margin-bottom:20px;
+	}	
+}

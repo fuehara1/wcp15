@@ -1,0 +1,573 @@
+@extends('layouts.app_correo') 
+@section('content')
+<link rel="stylesheet" href="{{ asset('css/cliente/actualizacliente.css') }}" type="text/css" media="all" />
+<script src="{{ asset('js/cliente/actualizacliente.js') }}"></script>
+<script>
+var PICKUP_CP_MIN_CONTROL = "<?php echo $vparametros["PICKUP_CP_MIN_CONTROL"] ;?>";
+var PICKUP_CP_MAX_CONTROL = "<?php echo $vparametros["PICKUP_CP_MAX_CONTROL"] ;?>";
+</script>
+	<div class="minHContainer" >
+		<div class="row" >
+			<br>
+			<div class="col-md-8 col-md-offset-2">                     
+				<div class="panel panel-default">
+					<div><h1 class="page-header h1tituloMisdatos" >Mis datos</h1></div>
+					<div class="panel-body">
+						<!-- Nav tabs -->
+						<div id="exTab1" >						
+							<ul class="nav nav-tabs nav-pills">
+								<li class="active nav-item col-xs-3 nav_usuario">
+									<a data-toggle="tab" href="#panel1" role="tab">Datos de Usuario</a>
+								</li>
+								<li class="nav-item col-xs-3 nav_usuario">
+									<a data-toggle="tab" href="#panel2" id="destino" role="tab">Contrase&ntilde;a</a>
+								</li>
+								<?php
+									if ($usuario->extradata->esPadre == true){
+										echo '<li class="nav-item col-xs-3 nav_usuario"><a data-toggle="tab" href="#panel3" id="destino" role="tab">Datos adicionales</a></li>';
+									}
+								?>
+			
+								<li class="nav-item col-xs-3 nav_usuario">
+									<a data-toggle="tab" href="#panel5" id="pickup" role="tab">Domicilios</a>
+								</li>
+							</ul>	
+						</div>
+						@if ($errors->any())
+							<div class="alert alert-danger">
+								<ul>
+									@foreach ($errors->all() as $error)
+										<li>{{ $error }}</li>
+									@endforeach
+								</ul>
+							</div>
+						@endif
+						<!-- Tab panels -->
+						<div class="tab-content clearfix">
+							<div id="panel1" class="tab-pane fade in active" role="tabpanel">
+								<div class="col-md-10">
+									<label for="name" class="col-sm-12 control-label lblCommentPestania">
+									Los datos que figuran a continuaci&oacute;n pertenecen a la informaci&oacute;n de usuario registrados en el sitio web.
+									</label>
+									<label for="name" class="col-sm-4 control-label">Nombre de usuario</label>
+									<div class="col-sm-8">
+									  <div class="form-group">
+										<input type="hidden" name="_token" value="{{ csrf_token() }}"> 
+										<input type="text" autocomplete="off" value="{{ $name }}" class="form-control inputreal pan1_name" id1="pan1_name" name1="pan1_name" placeholder="{{ $name }}" maxlength="30" />
+										<!--input class="form-control inputvacio" type="text" autocomplete="off" value="" placeholder="{{ $name }}" /-->
+									  </div>
+									</div>
+									<label for="lastname" class="col-sm-4 control-label">Apellido de usuario</label>
+									<div class="col-sm-8">
+									  <div class="form-group">
+										<input type="text" autocomplete="off" value="{{ $lastname }}" class="form-control inputreal pan1_lastname" id1="pan1_lastname" name1="pan1_lastname" placeholder="{{ $lastname }}" maxlength="30" />
+										<!--input class="form-control inputvacio" type="text" autocomplete="off" value="" placeholder="{{ $lastname }}" /-->
+									  </div>
+									</div>
+									<label for="pan1_password" class="col-sm-4 control-label">Contrase&ntilde;a</label>
+									<div class="col-sm-8">
+									  <div class="form-group">
+										<input type="password" autocomplete="off" class="form-control inputreal pan1_password" id1="pan1_password" name1="pan1_password" maxlength="20" placeholder="Ingrese su contraseña" />
+										<!--input class="form-control inputvacio" type="text" autocomplete="off" value="" placeholder="Ingrese su contraseña" /-->
+									  </div>
+									</div>
+									<label for="name" class="col-sm-12 control-label lblCommentPWD">
+									(Contrase&ntilde;a: Es necesario ingresarla para poder modificar sus datos.)
+									</label>
+								</div>
+								<div class="form-group">
+								<div class="col-sm-offset-5 col-sm-6">
+									<button class="btn btn-success" onclick="validaDatos();" ><!--i class="fa fa-btn fa-check"></i--> Modificar mis datos</button>
+								</div>
+								</div>
+							</div>
+							<div id="panel2" class="tab-pane fade in " role="tabpane2">
+								<div class="col-md-9">             
+									<label for="pan2_current-password" class="col-sm-4 control-label">Contrase&ntilde;a actual</label>
+									<div class="col-sm-8">
+									  <div class="form-group">
+										<input type="hidden" name="_token" value="{{ csrf_token() }}"> 
+										<input type="password" autocomplete="off" class="form-control" id="pan2_current-password" name="pan2_current-password" placeholder="Contraseña actual">
+									  </div>
+									</div>
+									<label for="pan2_password" class="col-sm-4 control-label" >Nueva contrase&ntilde;a</label>
+									<div class="col-sm-8">
+									  <div class="form-group">
+										<input type="password" autocomplete="off" class="form-control" id="pan2_password" name="pan2_password" maxlength="20" placeholder="Nueva contraseña">
+									  </div>
+									</div>
+									<div >
+										<label for="pan2_password_confirmation" class="col-sm-4 control-label">Reingresá nueva contrase&ntilde;a</label>
+										<div class="col-sm-8">
+										  <div class="form-group">
+											<input type="password" autocomplete="off" class="form-control" id="pan2_password_confirmation" name="pan2_password_confirmation" maxlength="20" placeholder="Nueva Contraseña otra vez">
+										  </div>
+										</div>
+									</div>
+								</div>
+								<div class="form-group">
+									<div class="col-sm-offset-5 col-sm-6">
+										<button class="btn btn-success" onclick="validaPassw();" ><!--i class="fa fa-btn fa-check"></i--> Modificar contrase&ntilde;a</button>
+									</div>
+								</div>
+							</div>
+							
+							{{-- CONTROLO SI ES PADRE LE MUESTRO LOS DATOS DE FACTURACION --}}
+							<?php
+								if ($usuario->extradata->esPadre == true){
+							?>
+							<div id="panel3" class="tab-pane fade in" role="tabpane3">
+								<label class="col-sm-12 control-label lblCommentPestania">
+								Los datos que se muestran a continuaci&oacute;n ser&aacute;n utilizados para la facturaci&oacute;n.
+								</label>
+								<div class="col-md-9">      
+									<label id="lbRazonSocial" for="aperazon" class="col-sm-6 control-label">
+									<?php
+										if ($usuario->extradata->tipoDocumento == "80")
+											echo "Nombre completo o Raz&oacute;n Social<input type='hidden' id='aperazon' value='Nombre completo o Razon social' />";
+										else
+											echo "Apellido y nombre<input type='hidden' id='aperazon' value='Apellido y nombre' />";
+									?>	
+									</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										<?php
+										if (($usuario->extradata->tipoDocumento != "80") && ($usuario->extradata->esPadre == true))
+											echo '<input type="text" autocomplete="off" name="apellido" id="apellido" class="form-control" value="' . $usuario->extradata->razonSocial  .'" maxlength="30" />';
+										else	  
+											echo $usuario->extradata->razonSocial;
+										?>
+										&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="email" class="col-sm-6 control-label">Email</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										<?php
+										if (($usuario->extradata->tipoDocumento != "80") && ($usuario->extradata->esPadre == true))
+											echo '<input type="text" autocomplete="off" name="email" id="email" class="form-control" value="' . $usuario->extradata->email . '" maxlength="190" />';
+										else	  
+											echo $usuario->extradata->email;
+										?>
+										&nbsp;&nbsp;
+									  </div>
+									</div>	
+									<label for="calle" class="col-sm-6 control-label">Calle</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										<?php
+										if (($usuario->extradata->tipoDocumento != "80") && ($usuario->extradata->esPadre == true))
+											echo '<input type="text" autocomplete="off" name="calle" id="calle" class="form-control" value="' . $usuario->extradata->calle . '" maxlength="30" />';
+										else	  
+											echo $usuario->extradata->calle;
+										?>
+										&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="telefono" class="col-sm-6 control-label">Tel&eacute;fono</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										<?php
+										if (($usuario->extradata->tipoDocumento != "80") && ($usuario->extradata->esPadre == true))
+											echo '<input type="text" autocomplete="off" name="telefono" id="telefono" class="form-control" value="' . $usuario->extradata->telefono . '" maxlength="15" />';
+										else	  
+											echo $usuario->extradata->telefono;
+										?>
+										&nbsp;&nbsp;
+									  </div>
+									</div>
+									
+									
+									<?php
+										if (($usuario->extradata->tipoDocumento != "80") && ($usuario->extradata->esPadre == true)){
+									?>
+									
+										<label for="password_pan3" class="col-sm-6 control-label">Contrase&ntilde;a</label>
+										<div class="col-sm-6">
+										  <div class="form-group">
+											<input type="password" autocomplete="off" class="form-control" id="password_pan3" name="password_pan3" placeholder="Ingrese su contraseña" maxlength="20" />
+										  </div>
+										</div>
+										<label for="btnActDatos" class="col-sm-12 control-label lblCommentPWD">
+										(Contrase&ntilde;a: Es necesario ingresarla para poder modificar sus datos.)
+										</label>
+										<div class="form-group">
+											<div class="col-sm-offset-6 col-sm-6">
+												<button class="btn btn-success" id="btnActDatos" name="btnActDatos" onclick="actualizarDatos();" >Modificar mis datos</button>
+											</div>
+										</div>
+										<label class="col-sm-12 control-label lblCommentPestania">
+										<br>
+										</label>
+									
+									<?php
+									}
+									?>
+									
+									<!-- DATOS SOLO LECTURA -->
+									<label for="nrocliente" class="col-sm-6 control-label">Nro cliente</label>
+									<div class="col-sm-6">
+									  <div class="form-group">	
+									  {{ $usuario->extradata->nroCliente }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="nrosubcuenta" class="col-sm-6 control-label">Nro subcuenta</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->nroSubCuenta }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="tipodocumento" class="col-sm-6 control-label">Tipo de NIF</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->tipoNIF }}&nbsp;&nbsp;
+										<input type="hidden" id="tipo_documento" value="<?php echo $usuario->extradata->tipoDocumento; ?>" />
+									  </div>
+									</div>
+									<label for="nrocertfiscal" class="col-sm-6 control-label">Nro Identificaci&oacute;n Fiscal</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->nroIdentificacionFiscal }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="provincia" class="col-sm-6 control-label">Provincia</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->provincia }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="localidad" class="col-sm-6 control-label">Localidad</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->localidad }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="cp" class="col-sm-6 control-label">C&oacute;digo postal</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->codigoPostal }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="indcatfiscal" class="col-sm-6 control-label">Indicador categor&iacute;a fiscal</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->indicadorCategoriaFiscal }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="nrocertexen" class="col-sm-6 control-label">Nro certificado exenci&oacute;n</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->nroCertificadoExencion }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="tasaexenc" class="col-sm-6 control-label">Tasa exenci&oacute;n</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->tasaExencion }}&nbsp;&nbsp;
+									  </div>
+									</div>						
+									<label for="fechainiex" class="col-sm-6 control-label">Fecha de inicio exento</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->fechaInicioExento }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="fechafinexen" class="col-sm-6 control-label">Fecha de fin exento</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->fechaHastaExento }}&nbsp;&nbsp;
+									  </div>
+									</div>								
+									<label for="fechainiciioiva" class="col-sm-6 control-label">Fecha de Inicio sujeto a IVA</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->fechaInicioSujetoaIVA }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="fechainiciiva" class="col-sm-6 control-label">Fecha de Inicio sujeto a IVA</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->fechaInicioSujetoaIVA }}&nbsp;&nbsp;
+									  </div>
+									</div>
+									<label for="clasedistiva" class="col-sm-6 control-label">Clase distribuci&oacute;n</label>
+									<div class="col-sm-6">
+									  <div class="form-group">
+										{{ $usuario->extradata->claseDistribucion }}&nbsp;&nbsp;
+									  </div>
+									</div>
+								</div>
+							
+							{{-- FIN CONTROLO SI ES PADRE LE MUESTRO LOS DATOS DE FACTURACION --}}
+							</div>
+							
+							<div id="panel5" class="tab-pane fade in " role="tabpane5">
+								<div class="col-md-12"> 				 								
+									
+									<!-- Domicilio Remitente -->
+									<h2>Domicilio Remitente</h2>
+
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label v-alineacion" id="remitente-razon-label" >Razón Social / Nombre y Apellido<span class="spReq" >*</span></label>
+												<div class="col-sm-6 v-alineacion">
+													<input title="El nombre de la Persona o Empresa" maxlength="35" type="text" name="remitente_razon"  id="remitente-razon"  class="form-control"  required >
+												</div>
+										</div>
+									
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label v-alineacion">Provincia<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												 <select title="Provincia" class="form-control" name="remitente_provincia" id="remitente-provincia" class="form-control" required>
+													 @foreach ($provincias as $provincia)
+														<option value="{{ $provincia['codigo'] }}"  >{{ $provincia['nombre'] }}</option>
+													 @endforeach
+												</select>
+											</div>
+										</div>
+								
+										<div class="form-group">
+										 <label for="remitente" class="col-sm-4 control-label v-alineacion">Localidad<span class="spReq" >*</span></label>   
+										 <div class="col-sm-6 v-alineacion">
+											<input  title="Indicá la localidad" type="text" name="remitente_localidad" id="remitente-localidad" class="form-control" maxlength="35" required />
+										</div>
+										</div>
+																				
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label  v-alineacion" id="remitente-calle-label">Calle<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Nombre de la calle" type="text" name="remitente_calle" id="remitente-calle" class="form-control" maxlength="150">
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label  v-alineacion" id="remitente-altura-label" >Altura<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Altura de la calle ingresada arriba" type="text" name="remitente_altura" id="remitente-altura" class="form-control" maxlength="10" pattern="[0-9]{1,10}$">
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label  v-alineacion" id="remitente-piso-label">Piso</label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Piso, si aplica, del domicilio consignado arriba" type="text" name="remitente_piso" id="remitente-piso" class="form-control" maxlength="3" pattern="[a-z0-9]{1,3}$" />
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label  v-alineacion" id="remitente-departamento-label" >Departamento</label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Departamento del domicilio" type="text" name="remitente_departamento" id="remitente-departamento" class="form-control " maxlength="3" pattern="[a-z0-9]{1,3}$">
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label  v-alineacion" id="remitente-observaciones-label">Observaciones del domicilio</label>
+											<div class="col-sm-6 v-alineacion">
+												<textarea title="Observaciones que consideres necesarias" name="remitente_observaciones" id="remitente-observaciones" class="form-control" maxlength="30" ></textarea>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label  v-alineacion" id="remitente-cp-label">CP<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Código postal del domicilio consignado arriba. Solo los 4 números, por ejemplo: 1842 " type="text" onblur="checkCpRemitente();" name="remitente_cp" id="remitente-cp" maxlength="4" class="form-control" pattern="[a-z0-9]{1,8}$" onchange="checkCpRemitente();" /> 
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="remitente" class="col-sm-4 control-label v-alineacion" id="remitente-cod_area-label"  >Cód. Área</label>
+											<div class="col-sm-2 v-alineacion">
+												<input title="Código de área del teléfono" type="text" name="remitente_cod_area" id="remitente-cod_area" class="form-control" maxlength="4" pattern="[0-9]{1,4}$">
+											</div>
+											<label for="" style="padding-left: 1px;width: 55px;"  class="col-sm-1 control-label v-alineacion">
+											 Teléfono
+											</label>
+											<div class="col-sm-3 v-alineacion" > 
+												<input title="Sólo el número de teléfono" type="text" name="remitente_telefono" id="remitente-telefono" class="form-control hacia-izquierda" maxlength="10" pattern="[0-9]{1,10}$">
+											</div>
+										</div>										
+										<div class="form-group" >
+										
+												<label for="remitente" class="col-sm-4 control-label v-alineacion" id="remitente-celular-label">Cód. Área<span class="spReq" >*</span></label>
+												<div class="col-sm-2 v-alineacion">
+													<input title="Código de área del teléfono celular" type="text" name="remitente_cod_area_celular" id="remitente-cod_area_celular" class="form-control" maxlength="4" pattern="[0-9]{1,4}$">
+												</div>
+												<label for="" style="padding-left: 1px;width: 55px;" class="col-sm-1 control-label v-alineacion">Celular<span class="spReq" >*</span></label>														
+												<div class="col-sm-3 v-alineacion"  >
+													<input  title="Número de teléfono celular" type="text" name="remitente_celular" id="remitente-celular" class="form-control hacia-izquierda" maxlength="10" pattern="[0-9]{1,10}$">
+												</div>
+										
+										</div>
+										<div class="form-group" >
+											<label for="remitente" class="col-sm-4 control-label v-alineacion" id="remitente-mail-label">Correo electrónico<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Correo electrónico" type="text" name="remitente_mail" id="remitente-mail" class="form-control" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"   placeholder="name@email.com" maxlength="100"  type="email" data-fv-emailaddress-message="La dirección de correo no es correcta" >
+											</div>
+										</div>	
+
+									<div class="form-group">
+										<div class="col-sm-offset-6 col-sm-6 ">
+											<button class="btn btn-success" style="margin-right: 20px;" id="btnActDatosDomicilio" name="btnActDatosDomicilio" class="btnActDatosDomicilio" onclick="domicilioDatos();" >Guardar</button>
+											<button class="btn btn-success" id="btnBajaDatosDomicilio" name="btnBajaDatosDomicilio" class="btnBajaDatosDomicilio" onclick="domicilioBaja();" >Cancelar Domicilio</button>
+										</div>
+									</div>												
+								
+									<br/>
+									
+									<!-- Domicilio Pickup -->
+									<h2>Domicilio Pickup</h2>
+									<p>Tene en cuenta que si cambias de dirección dejaremos de pasar a buscar los envíos hasta que se regularice tu nuevo domicilio.</p>
+									<br/>
+										<div class="form-group" id="rowInfoPickUp" >
+										<label for="pan2_domicilio" class="col-sm-4 control-label" >Informaci&oacute;n:</label>
+										<div class="col-sm-6 v-alineacion">
+										  <div class="form-group">											
+												<div class="mensaje-pickup" style="color:green;"></div>						
+										  </div>
+										  <div class="form-group" style="display:none;" >											
+												<input type="checkbox" name="pickup-activo" class="pickup-activo" id="pickup-activo" > Activo										  
+										  </div>
+										</div>
+										</div>
+										
+										
+										
+										<div class="form-group">
+										<label for="pan2_dias" class="col-sm-4 control-label" >Dias<span class="spReq" >*</span></label>
+										<div class="col-sm-6 v-alineacion">
+										  <div class="form-group">								
+											<select id="pickup-dias" name="dias-pickup" placeholder="Rango dias pickup">
+												@foreach ( $diasPickUP as $dias ) 
+														<option value="{{ $dias->descripcion }}"  >{{ str_limit( $dias->codigo, 23, "" )  }}</option>
+												@endforeach
+											</select>
+										  </div>
+										</div>
+										</div>										
+
+										<div class="form-group">
+										<label for="pan2_dias" class="col-sm-4 control-label" >Horarios<span class="spReq" >*</span></label>
+										<div class="col-sm-6 v-alineacion">
+										  <div class="form-group">																			
+											<select id="pickup-horario" name="horario-pickup" placeholder=" Rango horario pickup">
+												@foreach ( $franjaHorariaPickUP as $franja )
+														<option value="{{ $franja->codigo }}"  >{{ $franja->descripcion }}</option>
+												@endforeach
+											</select>
+										  </div>
+										</div>
+										</div>	
+							
+										<div class="form-group">
+											<label for="pickup" class="col-sm-4 control-label v-alineacion" id="pickup-razon-label" >Razón Social / Nombre y Apellido<span class="spReq" >*</span></label>
+												<div class="col-sm-6 v-alineacion">
+													<input title="El nombre de la Persona o Empresa" maxlength="35" type="text" name="pickup_razon"  id="pickup-razon"  class="form-control"  required >
+												</div>
+										</div>
+							
+										<div class="form-group">
+											<label for="pickup" class="col-sm-4 control-label v-alineacion">Provincia<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												 <select title="Provincia" class="form-control" name="pickup_provincia" id="pickup-provincia" class="form-control" required>
+													 <option value="B">BUENOS AIRES</option>
+													 <option value="C">CAPITAL FEDERAL</option>
+													 
+													<!-- @foreach ($provincias as $provincia)
+														<option value="{{ $provincia['codigo'] }}"  >{{ $provincia['nombre'] }}</option>
+													 @endforeach -->	
+												</select>
+											</div>
+										</div>
+								
+										<div class="form-group">
+										 <label for="pickup" class="col-sm-4 control-label v-alineacion">Localidad<span class="spReq" >*</span></label>   
+										 <div class="col-sm-6 v-alineacion">
+											<input  title="Indicá la localidad" type="text" name="pickup_localidad" id="pickup-localidad" class="form-control" maxlength="35" required />
+										</div>
+										</div>
+																				
+										<div class="form-group">
+											<label for="pickup" class="col-sm-4 control-label  v-alineacion" id="pickup-calle-label">Calle<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Nombre de la calle" type="text" name="pickup_calle" id="pickup-calle" class="form-control" maxlength="150">
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="pickup" class="col-sm-4 control-label  v-alineacion" id="pickup-altura-label" >Altura<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Altura de la calle ingresada arriba" type="text" name="pickup_altura" id="pickup-altura" class="form-control" maxlength="10" pattern="[0-9]{1,10}$">
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="pickup" class="col-sm-4 control-label  v-alineacion" id="pickup-piso-label">Piso</label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Piso, si aplica, del domicilio consignado arriba" type="text" name="pickup_piso" id="pickup-piso" class="form-control" maxlength="3" pattern="[a-z0-9]{1,3}$" />
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="pickup" class="col-sm-4 control-label  v-alineacion" id="pickup-departamento-label" >Departamento</label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Departamento del domicilio" type="text" name="pickup_departamento" id="pickup-departamento" class="form-control " maxlength="3" pattern="[a-z0-9]{1,3}$">
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="pickup" class="col-sm-4 control-label  v-alineacion" id="pickup-observaciones-label">Observaciones del domicilio</label>
+											<div class="col-sm-6 v-alineacion">
+												<textarea title="Observaciones que consideres necesarias" name="pickup_observaciones" id="pickup-observaciones" class="form-control" maxlength="30" ></textarea>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="destino_cp" class="col-sm-4 control-label  v-alineacion" id="pickup-cp-label">CP<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Código postal del domicilio consignado arriba. Solo los 4 números, por ejemplo: 1842 " type="text" onblur="checkCpPickUp();" name="pickup_cp" id="pickup-cp" maxlength="4" class="form-control" pattern="[a-z0-9]{1,8}$" onchange="checkCpPickUp();" /> 
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="pickup" class="col-sm-4 control-label v-alineacion" id="pickup-cod_area-label"  >Cód. Área</label>
+											<div class="col-sm-2 v-alineacion">
+												<input title="Código de área del teléfono" type="text" name="pickup_cod_area" id="pickup-cod_area" class="form-control" maxlength="4" pattern="[0-9]{1,4}$">
+											</div>
+											<label for="" style="padding-left: 1px;width: 55px;"  class="col-sm-1 control-label v-alineacion">
+											 Teléfono
+											</label>
+											<div class="col-sm-3 v-alineacion" >
+												<input title="Sólo el número de teléfono" type="text" name="pickup_telefono" id="pickup-telefono" class="form-control hacia-izquierda" maxlength="10" pattern="[0-9]{1,10}$">
+											</div>
+										</div>										
+										<div class="form-group" >
+											<label for="pickup" class="col-sm-4 control-label v-alineacion" id="pickup-celular-label">Cód. Área<span class="spReq" >*</span></label>
+											<div class="col-sm-2 v-alineacion">
+												<input title="Código de área del teléfono celular" type="text" name="pickup_cod_area_celular" id="pickup-cod_area_celular" class="form-control" maxlength="4" pattern="[0-9]{1,4}$">
+											</div>
+											<label for="" style="padding-left: 1px;width: 55px;" class="col-sm-1 control-label v-alineacion">Celular<span class="spReq" >*</span></label>														
+											<div class="col-sm-3 v-alineacion" >
+												<input  title="Número de teléfono celular" type="text" name="pickup_celular" id="pickup-celular" class="form-control hacia-izquierda" maxlength="10" pattern="[0-9]{1,10}$">
+											</div>
+										</div>
+										<div class="form-group" >
+											<label for="pickup" class="col-sm-4 control-label v-alineacion" id="pickup-mail-label">Correo electrónico<span class="spReq" >*</span></label>
+											<div class="col-sm-6 v-alineacion">
+												<input title="Correo electrónico" type="text" name="pickup_mail" id="pickup-mail" class="form-control" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"   placeholder="name@email.com" maxlength="100"  type="email" data-fv-emailaddress-message="La dirección de correo no es correcta" >
+											</div>
+										</div>																	
+
+									<div class="form-group">
+										<div class="col-sm-offset-6 col-sm-6 boton-modificacion">
+											<button class="btn btn-success" id="btnActDatosPickup" style="margin-right: 20px;" name="btnActDatos" onclick="pickUpDatos();" >Guardar</button> 
+											<button class="btn btn-success" id="btnBajaDatosPickup" name="btnBajaDatosPickupo" class="btnBajaDatosPickup" onclick="pickUpDesactivar();" >Cancelar Pickup</button>
+											<input type="hidden" id="tienePickUp" value="" />
+										</div>
+	
+										<!-- div class="col-sm-offset-6 col-sm-6 boton-baja">
+											<button class="btn btn-success" id="btnActDatos" name="btnActDatos" onclick="actualizarDatos();" >Dar de Baja</button>
+										</div -->
+									</div>																	
+								</div>
+							</div>								
+						</div>
+							
+						<?php
+							}
+						?>
+					</div>	
+				</div>						
+			</div>
+		</div>
+	</div>
+
+<?php echo $modals; ?>
+@endsection

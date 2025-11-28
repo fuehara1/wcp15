@@ -1,0 +1,306 @@
+<script>
+	function modalSaldo ( pantalla, extra ){
+
+		var modal_saldo = $("#contenedorModalSaldo").html();
+		$("#mensajeModalFooterGen").hide();
+		modal_saldo = modal_saldo.replace( /valorcarga/g, "valorcargaModal");
+		modal_saldo = modal_saldo.replace( /alert-info/g, "alert-infoModal");
+		modal_saldo = modal_saldo.replace( /carga_saldo/g, "carga_saldoModal");
+		modal_saldo = modal_saldo.replace( /valor_diferencia/g, "valor_diferenciaModal");
+		modal_saldo = modal_saldo.replace( /tipo_saldo/g, "tipo_saldoModal");
+		modal_saldo = modal_saldo.replace( /cargaSaldo/g, "cargaSaldoModal");
+		modal_saldo = modal_saldo.replace( /pantalla/g, "pantallaModal");
+		modal_saldo = modal_saldo.replace( /otro/g, "datoModal");
+
+		alert2(modal_saldo,'Aceptar');
+
+		//Asigno la pantalla desde donde viene
+		if(pantalla != ''){
+			$('#pantallaModal').val(pantalla);
+
+		}
+		console.log(extra);
+		if(extra!= ''){
+			$('#datoModal').val(extra);
+			$('#datoextra').val($('#datoModal').val());
+		}
+
+		$("#mensajeModalTitleGen").html("");
+		$("#modalHeaderSaldo").html($("#modalHeaderSaldoOculto").html());
+
+	}
+
+	function cargarSaldo(pantalla){
+
+		$('#carga_saldoModal').show();
+		$('#valor_diferenciaModal').hide();
+
+		if ($("#tipo_saldoModal").val()==''){
+			$('#carga_saldoModal').fadeOut();
+		} else {
+			$('#carga_saldoModal').fadeIn();
+		}
+
+		switch($("#tipo_saldoModal").val()){
+
+			case 'favor' :
+
+				$('#valor_diferenciaModal').html('');
+				$('#valorcargaModal').show();
+				$('#valorcargaModal').val('');
+				$('#valorcargaModal').focus();
+				break;
+
+			case 'faltante' :
+
+				var v = '{{ $diferencia }}';
+				v = v.replace('.',',');
+
+				$('#valorcargaModal').val(v);
+				$('#valor_diferenciaModal').show();
+				$('#valor_diferenciaModal').html(v);
+				$('#valorcargaModal').hide();
+
+				break;
+
+			case 'total':
+
+				var v = '{{ $total }}';
+				v= v.replace('.',',');
+
+				$('#valorcargaModal').val(v);
+				$('#valor_diferenciaModal').show();
+				$('#valor_diferenciaModal').html(v);
+				$('#valorcargaModal').hide();
+				break;
+		}
+
+		if($("#tipo_saldoModal").val() != 'favor'){
+			$('#carga_saldoModal').hide();
+		}else{
+			$('#carga_saldoModal').show();
+		}
+
+
+		$('#valorcargaModal').mask('999999,00');
+
+		$('#cargaSaldoModal input').on('keypress',function(e){
+			return e.which !== 13;  {{-- /****evita que el enter dispare el form de carga****/ --}}
+		});
+	};
+
+	function iraCarga(){
+
+		var monto = jQuery("#valorcargaModal").val();
+		jQuery("#valorcargaModal").val( monto.replace(",",".") );
+
+		$('#cargaSaldoModal').submit();
+
+	}
+
+
+	function validaMontoModal(){
+
+		$('#alert-infoModal').hide();
+
+		var monto = jQuery("#valorcargaModal").val();
+
+		monto = monto.replace(",",".");
+
+		if(monto.length > 9){
+			$('#alert-infoModal').show();
+			$('#alert-infoModal').html('El monto debe ser menor');
+		}
+
+
+		if(validar_numero(monto)){
+			monto = parseFloat(monto);
+			if(monto > 0){
+				//smonto = $('#valorcarga').masked(monto.toString());
+				iraCarga();
+			}else{
+
+				$('#alert-infoModal').show();
+				$('#alert-infoModal').html('El monto debe ser mayor a 0 ');
+			}
+
+		}else{
+
+			$('#alert-infoModal').show();
+			$('#alert-infoModal').html('El monto no es válido');
+		}
+	}
+
+	function checkout( ){
+		$('#myModalGenerico').modal('toggle');
+	}
+
+</script>
+<!-- Modal Saldo -->
+<!-- MODALS GENERICOS -->
+<div class="modal" id="dvModalSaldo" role="dialog" data-backdrop="static" >
+	<div class="modal-dialog " >
+		<div class="modal-content">
+			<div class="modal-header" id="modalHeaderSaldo" >
+			</div>
+			<div class="modal-header2" id="modalHeaderSaldoOculto" style="display:none;" >
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h4 class="modal-title" id="mensajeModalTitleGenSaldo" >Mensaje</h4>
+			</div>
+			<div class="modal-body" id="mensajeModalBodyGenSaldo" style="padding-top: 0px;margin-top: -55px;" >
+			</div>
+			<div class="modal-footer" id="mensajeModalFooterGenSaldo" style="display:none;" >
+				<button type="button" class="btn btn-default" data-dismiss="modal">Aceptar</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- END MODALS -->
+
+<div id="contenedorModalSaldo" style="display:none;" >
+	<div class="row">
+		<div class="col-12 d-flex justify-content-center">
+			<h5 class="page-header fw-bold" onmouseover="$('#ayudatitulo').stop().fadeIn();" onmouseout="$('#ayudatitulo').stop().fadeOut()">Cargá tu Saldo</h5>
+			<div>
+				<div style="font-size: 0.8em;color: #999;"><span id="ayudatitulo" style="display:none">(<i>tu saldo</i> es el crédito en pesos ($) que tenés en nuestro sistema para realizar los pagos de tus envío)</span>&nbsp;&nbsp;</div>
+			</div>
+		</div>
+	</div>
+
+	@if ($mensaje)
+		<div class="row">
+			<div class="col-12 alert alert-info">
+				{{$mensaje}}
+			</div>
+		</div>
+	@endif
+
+	@include('common.errors')
+
+	@if (session('status'))
+		<div class="alert alert-success">
+			{{ session('status') }}
+		</div>
+	@endif
+	@if (session('warning'))
+		<div class="alert alert-warning">
+			{{ session('warning') }}
+		</div>
+	@endif
+
+	<div class="row">
+		<div class="col-12 alert alert-info" style="display:none;">
+		</div>
+	</div>
+
+	<!-- kb-61 -->
+	<?php if ( $mercadopago_habilitado ) { ?>
+	<div class="row mb-2">
+		<div class="col-12">
+			<div class="row mx-4">
+				<div class="form-check col-md-3 col-12">
+					<input class="form-check-input" type="radio" name="tipo" id="radioTarjeta" value="1" onclick="cargarSaldoCon(this);">
+					<label class="form-check-label" for="radioTarjeta" id="radioTarjeta" >
+						Tarjeta
+					</label>
+				</div>
+				<div class="form-check col-md-3 col-12">
+					<input class="form-check-input" type="radio" name="tipo" id="radioMercadoPago" value="3" onclick="cargarSaldoCon(this);">
+					<label class="form-check-label" for="radioMercadoPago" id="mercadopago">
+						Mercado Pago
+					</label>
+				</div>
+				<div class="col-md-3 col-12">
+					<button type=button onclick="checkout();" class="btn btn-correo-secondary">
+						Atrás
+					</button >
+				</div>
+			</div>
+		</div>
+	</div>
+	<script>
+		function cargarSaldoCon(obj) {
+			var val 	= $(obj).val();
+			var url_t 	= "{{ url('/spsdecidir/form') }}";
+			var url_m 	= "{{ url('/mercadopago/form-saldo') }}";
+			if ( val == "1" ) {
+				$("#cargaSaldo").attr("action", url_t);
+			} else {
+				$("#cargaSaldo").attr("action", url_m);
+			}
+			$("#cargaSaldo").show();
+		}
+	</script>
+		<?php $display = "style='display:none;'"; } else { $display = ""; } ?>
+			<!-- end kb-61 -->
+
+	<div class="marco_saldo row m-3">
+		<form action="{{ url('/spsdecidir/form') }}" id="cargaSaldo" method="POST" <?php echo $display; ?> >
+			{{ csrf_field() }}
+			<input type="hidden" name="tipo" value="1" id="tipoPago" >
+			<input type="hidden" id="otro" name="otro" value="">
+			<input type="hidden" id="datoextra" name="datoextra" value="">
+			<input type="hidden" name="pantalla" value="dashboard" id="pantalla" >
+			<div class="row mb-3">
+				<div class="col-12 col-md-6">
+					<label for="saldo" class=control-label">
+						@if ($monto != null && $monto != 0 )
+							<span style="font-size:0.8em;color:#999;">(Recargar diferencia o total de la operación del envío)</span>
+						@endif
+					</label>
+				</div>
+				<div class="col-12 col-md-6">
+					<select name="tipo_saldo" id="tipo_saldo" onchange="cargarSaldo();"  class="form-control">
+						@if ($monto != null && $monto != 0)
+							<option value="total">Cargar valor igual al total de la compra</option>
+							<option value="faltante">Cargar diferencia en el saldo para cubrir el total de la compra</option>
+							<option value="favor" selected="selected" >Cargar saldo a favor</option>
+						@else
+							<option value="">Seleccioná...</option>
+							<option value="favor" selected="selected" >Cargar saldo a favor</option>
+						@endif
+					</select >
+				</div>
+			</div>
+			<div class="row mb-3" id="carga_saldo">
+				<div class="col-12 col-md-6">
+					<label for="saldo" class="control-label">Valor en pesos ($) de la carga (Ej. 200,50)</label>
+				</div>
+				<div class="col-12 col-md-6">
+					<input id="valorcarga"  type="input" name="carga_saldo"  class="form-control" maxlength="14">
+					<label id="valor_diferencia"> </label>
+				</div>
+			</div>
+			<div class="row mb-3">
+				<div class="medio-saldo">
+					<div class="row">
+						<div class="col-12">
+							Tu saldo actual es:  $<span style="font-weight:bold;">{{ $saldo }}.-</span>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-12">
+							@if ($monto != null  && $monto != 0)
+								<div class="col-lg-12 v-alineacion">
+									Monto del pedido: $<span style="font-weight:bold;">{{ $monto }}.-</span>
+								</div>
+							@endif
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row my-3">
+				<div class="col-12 d-flex justify-content-center">
+					<div class="form-group">
+						<button type=button class="btn btn-correo-secondary" onclick="checkout();" >
+							Atrás
+						</button >
+						<button type="button" class="btn btn-correo-primary" onclick="validaMontoModal()">
+							Pagar
+						</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>

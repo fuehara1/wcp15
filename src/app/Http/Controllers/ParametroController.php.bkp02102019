@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Parametros;
+use Illuminate\Support\Facades\Cache;
+
+class ParametroController extends Controller
+{
+	//tiempo permanencia en CACHE
+    const MINUTOS_ACTIVO = 60;
+	
+    public function __construct()
+    {		  
+		
+    }
+	public static function getParametro($id){
+        
+        if( Cache::tags('parametro')->get($id) !== null ){
+			
+            return  Cache::tags('parametro')->get($id);
+        
+        }else{
+            
+			$params = Parametros::orderBy('ID', 'asc')->get();
+
+            $minutes = self::MINUTOS_ACTIVO;
+			
+			$data = array();
+			foreach ($params as $parametro){
+				Cache::tags('parametro')->put( $parametro['ID'], $parametro['VALOR'], $minutes);
+				
+				IF($parametro['ID'] == $id){
+					$data['ID'] = $parametro['ID'];
+					$data['VALOR'] = $parametro['VALOR'];
+				}
+			}
+		
+			return $data['VALOR'];
+			
+		 //	Fix: en caso que memcahced este caido
+         // return  Cache::tags('parametro')->get($id);
+
+        }            
+    }
+	public static function setParametro($id,$valor){
+        $minutes = self::MINUTOS_ACTIVO;
+		Cache::tags('parametro')->put( $id, $valor, $minutes);
+    }
+}	

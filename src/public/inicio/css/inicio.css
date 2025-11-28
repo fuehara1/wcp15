@@ -1,0 +1,20 @@
+.contenedorMainLeft{height:100vh;width:100% !important;display:inline-block;position:relative;background-color:white;}
+.dvTextoMain{margin-top:20px;}
+.dvTextoMainTitulo{color:#29538f;font-weight:bold;padding-left:35px;font-family:&quot;Arial&quot;,&quot;Helvetica&quot;,&quot;sans-serif&quot;;font-size:32px;}
+.hrLineMainLeft{width:217px;color:#29538f;margin-left:35px;background-color:blue;border-color:#728fb7;border-style:solid;margin-top:8px;}
+.dvMainTextLeft1{font-size:22px;color:#666;padding-left:35px;margin-top:-10px;}
+.dvMainTextLeft2{font-size:22px;color:#666;padding-left:35px;margin-top:-10px;}
+.dvActionsMainLeft{color:#285491;margin-top:15px;font-size:18px;padding-left:36px;line-height:24px;}
+#dvBotonTextosOcultos{padding-left:35px;margin-top:10px;display:block;}
+#dvTextosOcultos{color:#285491;margin-top:0px;font-size:18px;padding-left:36px;line-height:24px;display:none;}
+.btnIngresarLeft{margin-bottom:25px;background-color:#ecc249;border:none;color:#285491;font-size:16px;font-weight:bold;height:40px;margin-top:27px;margin-left:37px;width:160px;}
+.imgRegModal{float:left;clear:both;vertical-align:middle}
+.imgIngModal{float:left;clear:both}
+.imgSiYaIng{float:left;clear:both}
+.dvRegionLeaderBoard{background:#165396;color:#FFF;text-align:right;padding: 0 0;border-bottom:solid 4px #FFF;}
+.aFaqs{color:#FFF;text-decoration:none;font-size:13px;font-family:Arial;font-weight:lighter;margin-right:15px}
+.aContacto{color:#FFF;text-decoration:none;font-size:13px;font-family:Arial;font-weight:lighter;margin-left:15px;margin-right:15px}
+#dvContenedorTextosOcultos{/*height:320px;*/}
+.afip{margin-top:30px !important;}
+.imgIconoMasMenos{cursor:pointer;width:25px;display:inline;}
+#spMasInformacion{font-size:15px;color:#666;margin-left:5px;}

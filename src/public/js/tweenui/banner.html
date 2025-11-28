@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title></title>
+<script>
+(function(tweenui) {
+var timeline;
+var loop=-1;
+var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+var firefox = navigator.userAgent.toLowerCase().indexOf('firefox') > -1;
+function startPlaying() { if (g('tui-t')) {timeline.seek(parseFloat(g('tui-t')));window.tuidone = 1; } else { if (loop<0) timeline.play(0); else { if (loop>0){loop--;timeline.play(0)}}}}
+function g(name) { name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]"); var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"); var results = regex.exec(window.location.search); if(results == null) return ""; else return decodeURIComponent(results[1].replace(/\+/g, " ")); }
+function gl(a){for(var i=0;i<a.length;++i){var x=g(a[i]);if (x!='')return x;}return '';}
+var res = function() { var bd = document.getElementsByTagName('body')[0];if (firefox) {bd.style.mozTransform = 'scale(' + window.innerWidth/250 + ')';bd.style.transform = 'scale(' + window.innerWidth/250 + ')';} else {bd.style.zoom = window.innerWidth/250;}if (iOS) { setTimeout(function() {window.onresize = ires},100) } else { window.onresize = res }bd.style.display = '';}
+var ires = function() { if (window.onresize) { window.onresize = null; var bd = document.getElementsByTagName('body')[0]; bd.style.display = 'none'; setTimeout(res, 500); }}
+var loadcnt = 3;
+function tui_go() {
+--loadcnt; if (loadcnt==0) {
+var l = gl(["l","clickTAG"]); var ctl = document.getElementById("tui-ctl");
+if (l!="" && ctl) { if (g('a')==1) { l = l + encodeURIComponent(ctl.href) } ctl.href=l; }
+if (typeof(tweenui.exp) == "function") { tweenui.exp(); }
+if (g('s')==1) { res();if (iOS) { window.addEventListener('orientationchange', ires, false) }}
+document.getElementsByTagName('body')[0].style.opacity=1;
+startPlaying();
+}
+}
+tweenui.init = function() {
+timeline = new TimelineLite({paused:true, onComplete:startPlaying});
+TweenLite.defaultOverwrite = "none";
+timeline.insert(new TweenLite({}, 0.0, {}), 14.0);
+var layer_1 = document.getElementById("tui-14");
+timeline.insert(TweenLite.to(layer_1, 0, {css:{display: "block"}, immediateRender:false}), 10.66);
+timeline.insert(TweenLite.to(layer_1, 0.63, {css: {autoAlpha: 0.84}, ease: Power1.easeOut}), 10.51);
+TweenLite.set(layer_1, {css: {autoAlpha: 0.0, x: 153, y: 222, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_2 = document.getElementById("tui-11");
+timeline.insert(TweenLite.to(layer_2, 0, {css:{display: "block"}, immediateRender:false}), 8.71);
+timeline.insert(TweenLite.to(layer_2, 1.71, {css: {y: 134, x: 2}, ease: Power1.easeOut}), 8.77);
+timeline.insert(TweenLite.to(layer_2, 1.74, {css: {scale: 1.32}, ease: Power1.easeOut}), 8.8);
+TweenLite.set(layer_2, {css: {autoAlpha: 1.0, x: -127, y: 306, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_3 = document.getElementById("tui-8");
+timeline.insert(TweenLite.to(layer_3, 0, {css:{display: "block"}, immediateRender:false}), 5.94);
+timeline.insert(TweenLite.to(layer_3, 0, {css:{display: "none"}, immediateRender:false}), 10.34);
+timeline.insert(TweenLite.to(layer_3, 1.51, {css: {y: 291, x: 15}, ease: Bounce.easeOut}), 5.8);
+TweenLite.set(layer_3, {css: {autoAlpha: 1.0, x: 260, y: 290, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_4 = document.getElementById("tui-7");
+timeline.insert(TweenLite.to(layer_4, 0, {css:{display: "block"}, immediateRender:false}), 5.06);
+timeline.insert(TweenLite.to(layer_4, 0, {css:{display: "none"}, immediateRender:false}), 10.29);
+timeline.insert(TweenLite.to(layer_4, 1.46, {css: {y: 223, x: 17}, ease: Bounce.easeOut}), 4.94);
+TweenLite.set(layer_4, {css: {autoAlpha: 1.0, x: 258, y: 224, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_5 = document.getElementById("tui-6");
+timeline.insert(TweenLite.to(layer_5, 0, {css:{display: "block"}, immediateRender:false}), 4.09);
+timeline.insert(TweenLite.to(layer_5, 0, {css:{display: "none"}, immediateRender:false}), 10.26);
+timeline.insert(TweenLite.to(layer_5, 1.26, {css: {y: 155, x: 17}, ease: Bounce.easeOut}), 4.0);
+TweenLite.set(layer_5, {css: {autoAlpha: 1.0, x: 264, y: 154, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_6 = document.getElementById("tui-5");
+timeline.insert(TweenLite.to(layer_6, 0, {css:{display: "block"}, immediateRender:false}), 2.97);
+timeline.insert(TweenLite.to(layer_6, 0, {css:{display: "none"}, immediateRender:false}), 10.06);
+timeline.insert(TweenLite.to(layer_6, 1.31, {css: {y: 94, x: 13}, ease: Bounce.easeOut}), 2.86);
+TweenLite.set(layer_6, {css: {autoAlpha: 1.0, x: 263, y: 92, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_7 = document.getElementById("tui-4");
+timeline.insert(TweenLite.to(layer_7, 0, {css:{display: "block"}, immediateRender:false}), 1.94);
+timeline.insert(TweenLite.to(layer_7, 0, {css:{display: "none"}, immediateRender:false}), 10.85);
+timeline.insert(TweenLite.to(layer_7, 1.31, {css: {y: 53, x: 10}, ease: Power2.easeOut}), 1.91);
+timeline.insert(TweenLite.to(layer_7, 1.17, {css: {autoAlpha: 0.0}, ease: Power1.easeOut}), 9.8);
+TweenLite.set(layer_7, {css: {autoAlpha: 1.0, x: 252, y: 52, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_8 = document.getElementById("tui-2");
+timeline.insert(TweenLite.to(layer_8, 0, {css:{display: "none"}, immediateRender:false}), 3.49);
+timeline.insert(TweenLite.to(layer_8, 1.14, {css: {y: 22, x: 9}, ease: Bounce.easeOut}), 0.0);
+timeline.insert(TweenLite.to(layer_8, 0.91, {css: {autoAlpha: 0.0}, ease: Power1.easeOut}), 2.69);
+TweenLite.set(layer_8, {css: {autoAlpha: 1.0, x: 9, y: -40, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_9 = document.getElementById("tui-13");
+timeline.insert(TweenLite.to(layer_9, 0, {css:{display: "block"}, immediateRender:false}), 9.97);
+timeline.insert(TweenLite.to(layer_9, 1.11, {css: {autoAlpha: 1.01}, ease: Power1.easeOut}), 9.86);
+TweenLite.set(layer_9, {css: {autoAlpha: 0.0, x: 3, y: 53, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_10 = document.getElementById("tui-3");
+timeline.insert(TweenLite.to(layer_10, 0, {css:{display: "none"}, immediateRender:false}), 9.71);
+timeline.insert(TweenLite.to(layer_10, 1.74, {css: {y: 28, x: -228}, ease: Power1.easeIn}), 0.0);
+timeline.insert(TweenLite.to(layer_10, 2.03, {css: {y: -66, x: 238}, ease: Power1.easeOut}), 6.34);
+timeline.insert(TweenLite.to(layer_10, 1.51, {css: {autoAlpha: 0.0}, ease: Power1.easeOut}), 6.83);
+timeline.insert(TweenLite.to(layer_10, 1.97, {css: {autoAlpha: 1.0}, ease: Power1.easeOut}), 0.23);
+timeline.insert(TweenLite.to(layer_10, 0.83, {css: {autoAlpha: 0.0}, ease: Power1.easeOut}), 8.97);
+TweenLite.set(layer_10, {css: {autoAlpha: 0.0, x: -565, y: -45, scale: 0.8, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+var layer_11 = document.getElementById("tui-1");
+TweenLite.set(layer_11, {css: {autoAlpha: 1.0, x: 0, y: 0, scale: 1.0, rotationX: 0.0, rotationY: 0.0, rotationZ: 0.0}});
+tui_go();
+}
+tui_go();
+var imgcnt = 4;
+tweenui.imgcntd = function(e) { var id = e.id.replace(/[^0-9.]/g, "");e.parentNode.removeChild(e);document.getElementById('tui-' + id).appendChild(e); --imgcnt; if (imgcnt==0) { tui_go(); }}
+}(window.tweenui = window.tweenui || {}));</script>
+<style type="text/css">body {
+-webkit-transform-origin: 0 0; transform-origin: 0 0;margin:0px;padding:0px;position:fixed;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing:grayscale;}#tui-animation {
+overflow: hidden;
+position: relative;
+background: #ffffff;
+width: 250px;
+height: 360px;
+-webkit-touch-callout: none;
+-webkit-user-select: none;
+-khtml-user-select: none;
+-moz-user-select: none;
+-ms-user-select: none;
+user-select: none;
+-webkit-perspective: 500px;
+perspective: 500px;
+}#tui-animation div {
+-webkit-transform-style: preserve-3d;
+transform-style: preserve-3d;
+}#tui-animation img {
+display: block;
+}
+#tui-ct {
+position: absolute;
+width: 250px;
+height: 360px;
+border: 1px solid transparent;
+box-sizing: border-box;
+z-index: 12;
+}
+#tui-14 {
+display: none;position: absolute;
+z-index: 11;
+}
+#tui-11 {
+display: none;position: absolute;
+z-index: 10;
+}
+#tui-8 {
+font-weight: bold;
+text-decoration: none;
+color: #ffffff;
+text-align: left;
+font-style: normal;
+font-family: 'Arial';
+font-size: 17px;
+white-space: nowrap;
+display: none;position: absolute;
+z-index: 9;
+}
+#tui-7 {
+font-weight: bold;
+text-decoration: none;
+color: #ffffff;
+font-style: normal;
+text-align: left;
+font-family: 'Arial';
+font-size: 17px;
+white-space: nowrap;
+display: none;position: absolute;
+z-index: 8;
+}
+#tui-6 {
+font-weight: bold;
+text-decoration: none;
+color: #ffffff;
+text-align: left;
+font-style: normal;
+font-family: 'Arial';
+font-size: 17px;
+white-space: nowrap;
+display: none;position: absolute;
+z-index: 7;
+}
+#tui-5 {
+font-weight: bold;
+text-decoration: none;
+color: #ffffff;
+font-style: normal;
+text-align: left;
+font-family: 'Arial';
+font-size: 17px;
+white-space: nowrap;
+display: none;position: absolute;
+z-index: 6;
+}
+#tui-4 {
+font-weight: bold;
+text-decoration: none;
+color: #bcdeff;
+text-align: left;
+font-style: normal;
+font-family: 'Arial';
+font-size: 25px;
+white-space: nowrap;
+display: none;position: absolute;
+z-index: 5;
+}
+#tui-2 {
+font-weight: bold;
+text-decoration: none;
+color: #000000;
+text-align: center;
+font-style: normal;
+font-family: 'Arial';
+font-size: 25px;
+white-space: nowrap;
+position: absolute;
+z-index: 4;
+}
+#tui-13 {
+font-weight: bold;
+text-decoration: none;
+color: #ffff00;
+text-align: left;
+font-style: normal;
+font-family: 'Arial';
+font-size: 24px;
+white-space: nowrap;
+display: none;position: absolute;
+z-index: 3;
+}
+#tui-3 {
+position: absolute;
+z-index: 2;
+}
+#tui-1 {
+position: absolute;
+z-index: 1;
+}</style></head><body style="opacity:0">
+<div id="tui-animation"><div id="tui-ct"></div>
+<div id="tui-14"></div>
+<div id="tui-11"></div>
+<div id="tui-8"><div>Tener un control total&nbsp;</div><div>de tus paquetes &nbsp;&nbsp;</div></div>
+<div id="tui-7"><div>Saber dónde se&nbsp;<span style="font-size: 17px;">encuentran</span></div><div><span style="font-size: 17px;">tus&nbsp;</span><span style="font-size: 17px;">paquetes</span></div></div>
+<div id="tui-6"><div>Guardarlos para reutilizar la</div><div>info de envío</div></div>
+<div id="tui-5"><div>Saber el estado de tus</div><div>paquetes</div></div>
+<div id="tui-4">Con CWP podés</div>
+<div id="tui-2"><div>Optimizá&nbsp;<span style="font-size: 25px;">tus envíos</span></div></div>
+<div id="tui-13">Con CWP vos podés!</div>
+<div id="tui-3"></div>
+<div id="tui-1"></div>
+</div>
+<img src="img/477e2bbd31573310b9f6d53eaa63ca8d.jpg" onLoad="tweenui.imgcntd(this)" id="tui-img-3" />
+<img src="img/b07de7760fcaef9bef65b8c49cb4b6a3.png" onLoad="tweenui.imgcntd(this)" id="tui-img-11" />
+<img src="img/a48bca18a8ab9ea376af83cb5283d614chica.gif" onLoad="tweenui.imgcntd(this)" id="tui-img-14" />
+<img src="img/3b20e87e3b834e4c9e7a8525ddd9f81a.png" onLoad="tweenui.imgcntd(this)" id="tui-img-1" />
+<script>
+(function(d, t) {
+var s = d.createElement(t);
+s.src = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.4/TweenMax.min.js';
+s.onload = s.onreadystatechange = function() {
+var rs = this.readyState; if (rs) if (rs != 'complete') if (rs != 'loaded') return;
+tweenui.init();
+};
+var scr = d.getElementsByTagName(t)[0], par = scr.parentNode; par.insertBefore(s, scr);
+})(document, 'script');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
+	<!ENTITY ns_flows "http://ns.adobe.com/Flows/1.0/">
+	<!ENTITY ns_extend "http://ns.adobe.com/Extensibility/1.0/">
+	<!ENTITY ns_ai "http://ns.adobe.com/AdobeIllustrator/10.0/">
+	<!ENTITY ns_graphs "http://ns.adobe.com/Graphs/1.0/">
+]>
+<svg version="1.1" id="Layer_1" xmlns:x="&ns_extend;" xmlns:i="&ns_ai;" xmlns:graph="&ns_graphs;"
+	 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/"
+	 x="0px" y="0px" width="34.416px" height="34.5px" viewBox="0 0 34.416 34.5" style="enable-background:new 0 0 34.416 34.5;"
+	 xml:space="preserve">
+<g id="iconos_y_viñetas">
+	<g>
+		
+			<rect x="0.635" y="0.644" style="fill:none;stroke:#FFFFFF;stroke-width:1.2627;stroke-miterlimit:10;" width="33.162" height="33.165"/>
+		<g>
+			<g>
+				<path style="fill:#254889;" d="M22.329,21.546h-0.191c0.471-0.335,0.906-0.717,1.301-1.139c1.305-0.13,2.324-1.233,2.324-2.57
+					V17.45h1.918v-2.394h0.717v-1.573h-0.717v-2.321h-0.207c-1.476-4.363-5.608-7.36-10.254-7.36S8.44,6.8,6.965,11.162H6.756v2.455
+					h-0.85v1.573h0.85v2.26h2.447c0.593,1.664,1.688,3.09,3.104,4.096h-0.204c-4.582,0-8.31,3.728-8.31,8.31v0.793H30.64v-0.793
+					C30.64,25.273,26.911,21.546,22.329,21.546L22.329,21.546z M26.106,15.877h-0.472c0.062-0.416,0.097-0.841,0.097-1.274
+					c0-0.641-0.072-1.266-0.207-1.867h0.582V15.877z M8.809,15.877h-0.48v-3.142H8.92c-0.135,0.602-0.207,1.226-0.207,1.867
+					C8.713,15.036,8.746,15.461,8.809,15.877L8.809,15.877z M8.642,11.163c1.397-3.454,4.787-5.787,8.577-5.787
+					c3.789,0,7.18,2.333,8.578,5.787h-0.793c-1.323-2.983-4.313-5.069-7.781-5.069c-3.469,0-6.459,2.086-7.782,5.069H8.642z
+					 M10.286,14.603c0-3.824,3.111-6.936,6.937-6.936c3.824,0,6.936,3.112,6.936,6.936c0,1.598-0.543,3.07-1.454,4.245H15.2v1.573
+					h5.797c-1.088,0.707-2.385,1.119-3.773,1.119C13.397,21.539,10.286,18.428,10.286,14.603L10.286,14.603z M18.991,23.119
+					l-1.767,1.885l-1.767-1.885H18.991z M5.41,29.075c0.389-3.349,3.241-5.956,6.691-5.956h1.201l3.922,4.186l3.921-4.186h1.184
+					c3.449,0,6.304,2.607,6.691,5.956H5.41z"/>
+			</g>
+		</g>
+	</g>
+</g>
+<g id="texto">
+</g>
+</svg>

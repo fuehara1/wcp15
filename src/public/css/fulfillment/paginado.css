@@ -1,0 +1,41 @@
+.page-link{
+    background-color: #D9D9D9;
+    color: #2897D4;
+    /* padding: 0rem 0.4rem; */
+    border-radius: 5px;
+    /* padding: 0rem 0.3rem; */
+    padding: 0rem 0.3rem;
+    border: 0;
+}
+.page-item.disabled .page-link{
+    background-color: #D9D9D9;
+    color: #2897D4;
+
+}
+.page-item.active .page-link{
+    background-color: #2897D4;
+    color: #FFFFFF;
+}
+.page-item{
+    z-index: 0;
+}
+.pagination {
+    display: flex; /* Usar flexbox para centrar */
+    justify-content: center; /* Centrar horizontalmente */
+    align-items: center; /* Centrar verticalmente */
+    list-style: none; /* Quitar viñetas de la lista */
+    padding: 0; /* Quitar el relleno por defecto de la lista */
+}
+.pagination li {
+    margin: 0 0.15rem;
+    text-align: center;
+    line-height: 21px;
+}
+
+.pagination li a {
+    text-decoration: none;
+    display: inline-block; 
+}
+.page-item:not(:first-child) .page-link {
+    margin-left: 0px;
+}

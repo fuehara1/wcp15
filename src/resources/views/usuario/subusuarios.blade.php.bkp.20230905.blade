@@ -1,0 +1,369 @@
+@extends('mcr.menu_completo')
+
+@section('contenido_pagina')
+<style>
+	.hide{display:none;}
+	.firstGroupSep{margin-top:20px;}
+	.dvsep20{height:20px;}
+	.form-group{margin-bottom:25px;}
+	.dvSubUsers{ padding-top:10px; padding-bottom:10px; }
+	#page-wrapper{margin: 0 auto;width: 90%;}
+</style>
+
+<script>
+	var eltoken = "<?php echo csrf_token() ?>";
+	var laurl= "{{ url('/') }}";
+	var sinSubUsuarios = "Sin usuarios";
+
+	function guardarDatos(){
+		var mensaje = "";
+		if ($("#rol").val() == "") mensaje = "Rol</br>";
+		if (myTrim($("#nombre").val()) == "") mensaje += "Nombre<br/>";
+		if (myTrim($("#apellido").val()) == "") mensaje += "Apellido<br/>";
+		if (myTrim($("#email").val()) == "") mensaje += "Email<br/>";
+
+		//console.log(mensaje);
+		
+		if (mensaje == ""){
+			addSubUser();
+			return true;
+		} else {
+				return false;
+		}
+	}
+	function addSubUser(){
+		var poststr = '_token = <?php echo csrf_token() ?>';
+		poststr += '&rol=' + $("#rol").val();
+		poststr += '&name=' + $("#nombre").val();
+		poststr += '&lastname=' + $("#apellido").val();
+		poststr += '&email=' + $("#email").val();
+
+		var url= "{{ url('/') }}";
+		window.jQuery.ajax({
+			type: "POST",
+			url: url + '/subuserset',
+			data: poststr,
+			dataType: 'json',
+			success: function(result){
+				console.log('usuario agregado correctamente');
+			},
+			error: function(XMLHttpRequest, textStatus, errorThrown){
+				console.log('usuario NO agregado');
+				on_error_session(XMLHttpRequest, textStatus, errorThrown);
+			}
+		});
+	}
+	function activa(subusu_id){
+		activa2(subusu_id);
+	}
+	function activa2(subusu_id){
+		var poststr = '_token = <?php echo csrf_token() ?>';
+		poststr += '&subusu_id=' + subusu_id;
+
+		var url= "{{ url('/') }}";
+		window.jQuery.ajax({
+			type: "POST",
+			url: url + '/subuseractiva',
+			data: poststr,
+			dataType: 'json',
+			success: function(result){
+				console.log('usuario activado correctamente');
+			},
+			error: function(XMLHttpRequest, textStatus, errorThrown){
+				console.log('usuario NO activado');
+				on_error_session(XMLHttpRequest, textStatus, errorThrown);
+			}
+		});
+	}
+	function desactiva(subusu_id){
+		desactiva2(subusu_id);
+	}
+	function desactiva2(subusu_id){
+		var poststr = '_token = <?php echo csrf_token() ?>';
+		poststr += '&subusu_id=' + subusu_id;
+		var url= "{{ url('/') }}";
+		window.jQuery.ajax({
+			type: "POST",
+			url: url + '/subuserdesactiva',
+			data: poststr,
+			dataType: 'json',
+			success: function(result){
+				console.log('usuario desactivado correctamente')
+			},
+			error: function(XMLHttpRequest, textStatus, errorThrown){
+				console.log('usuario NO desactivado');
+				on_error_session(XMLHttpRequest, textStatus, errorThrown);
+			}
+		});
+	}
+	function cambiarRol(subusu_id,role_id,idcombo){
+		if ($("#roluser_"+subusu_id).val() == $("#"+idcombo).val()){
+			console.log('El Rol seleccionado ya está asignado a este usuario, seleccione otro.');
+			return;
+		}
+		
+		var poststr = '_token = <?php echo csrf_token() ?>';
+		poststr += '&subusu_id=' + subusu_id + "&rolant=" + role_id + "&rolnew=" + $("#"+idcombo).val();
+		var url= "{{ url('/') }}";
+		window.jQuery.ajax({
+			type: "POST",
+			url: url + '/subusercambiarol',
+			data: poststr,
+			dataType: 'json',
+			success: function(result){
+				console.log('rol cambiado correctamente');
+			},
+			error: function(XMLHttpRequest, textStatus, errorThrown){
+				console.log('rol NO cambiado');
+				on_error_session(XMLHttpRequest, textStatus, errorThrown);
+			}
+		});
+	}
+	function resend(subusu_id){
+		resend2(subusu_id);
+	}
+	function resend2(subusu_id){		
+		var poststr = '_token = <?php echo csrf_token() ?>';
+		poststr += '&subusu_id=' + subusu_id;
+		var url= "{{ url('/') }}";
+		window.jQuery.ajax({
+			type: "POST",
+			url: url + '/subuserresend',
+			data: poststr,
+			dataType: 'json',
+			success: function(result){
+				console.log('mail enviado correctamente');
+			},
+			error: function(XMLHttpRequest, textStatus, errorThrown){
+				console.log('mail NO enviado');
+				on_error_session(XMLHttpRequest, textStatus, errorThrown);
+			}
+		});
+	}
+	function getSubUsers(){
+		var poststr = '_token = <?php echo csrf_token() ?>';
+		var url= "{{ url('/') }}";
+		window.jQuery.ajax({
+			type: "GET",
+			url: url + '/getsubusers',
+			data: poststr,
+			dataType: 'text',
+			success: function(result){
+				$(".dvSubUsers").html(result);
+			},
+			error: function(XMLHttpRequest, textStatus, errorThrown){
+				on_error_session(XMLHttpRequest, textStatus, errorThrown);
+			}
+		});
+	}
+	function seteoInicial(){
+		$("#rol").val("");
+		$("#apellido").val("");
+		$("#nombre").val("");
+		$("#email").val("");
+		$("#pwd").val("");
+		$("#pwd2").val("");
+		getSubUsers();
+	}
+
+	jQuery(document).ready(function(){
+		$.ajaxSetup({
+			headers: {'X-CSRF-TOKEN': '<?php echo csrf_token() ?>'}
+		});
+		seteoInicial();
+    });
+</script>
+
+<div class="container-fluid bg-correo-2 ">
+	<div class="col-12 col-md-6 py-2 px-1 px-md-5">
+		<h4 class="fw-semibold">Alta de usuarios</h4>
+	</div>
+
+	<br>
+
+	<div class="panel panel-default" >        
+		<div class="panel-body">
+			<!-- Display Validation Errors -->
+			@include('common.errors')
+			<!-- Nav tabs -->
+			<div class="col-xs-12">
+				<!-- Nav tabs -->
+				<div id="exTab1" >	
+						<ul class="nav nav-tabs "id="list_tabs" role="tablist">
+						  	<li class="nav-item col-xs-4">
+								<a  class="nav-link active" data-bs-toggle="tab" href="#panel1" role="tab"><i class="fa fa-user-plus fa-fw"></i>Nuevo Usuario</a>
+							</li>
+						  	<li class="nav-item col-xs-3">
+								<a class="nav-link" data-bs-toggle="tab" href="#panel2" role="tab"><i class="fa fa-sitemap fa-fw"></i>Mis Usuarios</a>
+							</li>
+						</ul>	
+				</div>
+				<!-- Tab panels -->
+				<div class="tab-content clearfix">     
+					<!-- <div class="row"> -->
+						<!-- <div class="tab-content"> -->
+					<!--Panel 1-->
+					<div id="panel1" class="tab-pane fade show active" role="tabpanel">					
+						<div class="col-sm-10 ">				
+							<div class="container mt-2 mb-5 content-container">
+																		
+									<div class="row justify-content-center">
+										
+									    <div class="col-md">
+											<div class="form-floating mb-3">
+												<select class="form-select"  name="rol" id="rol" data-checkfield="true" required >
+													<option value="" selected="selected">Seleccionar ...</option>
+													@foreach ($roles as $rol)
+													<option value="{{ $rol->id }}">{{ $rol->display_name }}</option>
+													@endforeach
+												</select>
+												<label for="tipo-rol">Tipo de rol</label>
+											</div>
+										</div>
+
+										<div class="col-md">
+											<div class="form-floating mb-3">
+												<input type="text" name="nombre" id="nombre" class="form-control" value="" maxlength="30" placeholder="Nombre" />
+												<label for="floatingInput">Nombre</label>
+											</div>
+										</div>
+									</div>
+									
+									<div class="row justify-content-center">
+										<div class="col-md">
+										<div class="form-floating mb-3">
+												<input type="text" name="apellido" id="apellido" class="form-control" value="" maxlength="30" placeholder="Apellido"/>
+												<label for="floatingInputGrid">Apellido</label> 
+											</div>
+										</div>
+										<div class="col-md">
+											<div class="form-floating mb-3">
+											<input type="mail" name="email" id="email" class="form-control" value="" maxlength="190" placeholder="Correo electrónico"/>
+											<label for="floatingInputGrid">Correo electr&oacute;nico</label>   
+										</div>
+
+										<div class="row mb-2 text-start">
+                                        <div class="col-12">
+                                            <div id="div-user-errors" class="d-none">
+                                                <small id="small-user-errors" class="text-danger fw-semibold"> * Campo obligatorio1</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+										<br>
+										<button id="btn-save-user" type="button" class="btn btn-correo-primary" onclick="guardarDatos();">Guardar usuario</button>  
+										<br>
+								</div>	
+									
+{{-- NUEVOS SCRIPTS --}}
+<script type="text/javascript" src="{{ asset('js/jquery.mask.js') }}"></script>
+<script type="text/javascript" src="{{ url('/backend/js/frontend.js') }}"></script>
+<script>
+
+			
+$( "#btn-save-user" ).on( "click", function() {
+    $("#small-user-errors").html('* Campo obligatorio');
+    var error = false;
+
+    if ( validateRol('#rol') ){
+        $('#div-user-errors').removeClass('d-none');
+        $("#small-user-errors");
+        error = true;
+    }
+
+    if ( validateNombre('#nombre') ){
+        $('#div-user-errors').removeClass('d-none');
+        $("#small-user-errors");
+        error = true;
+    }
+
+    if ( validateApellido('#apellido') ){
+        $('#div-user-errors').removeClass('d-none');
+        $("#small-user-errors");
+        error = true;
+    }
+
+    if ( validateEmail('#email') ){
+        $('#div-user-errors').removeClass('d-none');
+        $("#small-user-errors").append("<br>* Escriba un e-mail valido.");
+        error = true;
+    }
+
+    if(error == false) {
+        $('#div-user-errors').addClass('d-none');
+    }
+
+	else  {
+					addSubUser();
+					return true;
+					}
+
+
+
+});
+
+
+function validateRol(obj) {
+if ( $(obj).val() == '') {
+    $(obj).addClass('border border-danger');
+    return true;
+}
+$(obj).removeClass('border border-danger');
+return false;
+}
+
+
+function validateNombre(obj) {
+if ( $(obj).val() == '') {
+    $(obj).addClass('border border-danger');
+    return true;
+}
+$(obj).removeClass('border border-danger');
+return false;
+}
+
+function validateApellido(obj) {
+if ( $(obj).val() == '') {
+    $(obj).addClass('border border-danger');
+    return true;
+}
+$(obj).removeClass('border border-danger');
+return false;
+}
+
+function validateEmail(obj) {
+if ( $(obj).val() == '') {
+    $(obj).addClass('border border-danger');
+    return true;
+}
+$(obj).removeClass('border border-danger');
+return false;
+}
+
+
+</script>
+
+							</div>
+						</div>
+					</div>
+				</div>
+				<!--Panel 2-->
+				<div id="panel2" class="tab-pane fade show" role="tabpanel">																			
+					<div class="color">
+						<div class="col-xs-12 dvSubUsers">									
+								<!-- <h1>hola mundo</h1> -->
+						</div>
+					<!-- FIN DESTINO -->
+					</div>
+				</div>
+				<!--/.Panel 2-->
+			</div>
+		</div>	
+	</div>	
+</div>	
+</div>
+
+</div>	
+@include('mcr.footer')
+<?php echo $modals; ?>
+@endsection 

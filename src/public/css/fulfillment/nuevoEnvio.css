@@ -1,0 +1,167 @@
+#camposEntregaDomicilio {
+    top: -40px;
+    position: relative;
+}
+
+select#tipoEntrega {
+    font-size: 14px;
+}
+
+select#medidasFrecuentes {
+    font-size: 14px;
+}
+
+div#camposEntregaDomicilio select {
+    font-size: 14px;
+}
+
+div#camposEntregaSucursal select {
+    font-size: 14px;
+}
+
+#map {
+    width: '100%';
+    height: 250px;
+    top: -2rem;
+    height: 18rem;
+}
+
+#mapSuc {
+    width: '100%';
+    height: 250px;
+    border-radius: 15px;
+}
+
+.botonDimensiones {
+    width: 124px;
+    height: 44px;
+}
+
+.tabenvios li#lienvio.visited::after {
+    right: calc(59% - 25px);
+    width: 30%;
+}
+
+.tabenvios li#lienvio::after {
+    right: calc(57% - 25px);
+    width: 33%;
+}
+
+.tabenvios li#lidestino::after {
+    right: calc(22% - 25px);
+    width: 35%;
+}
+
+.tabenvios li#lidestino.visited::after {
+    right: calc(30% - 25px);
+    width: 30%;
+}
+
+.botonPagar {
+    margin-left: 9%;
+    margin-right: 9%;
+    padding-left: 0.3%;
+    padding-right: 0.3%;
+}
+.alert-danger{
+    border: none;
+    font-family: 'Gilroy-Medium';
+    --bs-alert-bg: #FFD0D0;
+}
+
+
+/* small{
+    color: var(--color-correo-black);
+} */
+@media only screen and (min-width: 768px){
+    #verResumen {
+        display: none
+    }
+}
+@media only screen and (max-width: 768px){
+    #resumenMobile {
+        display: none;
+    }
+    #resumenMobile.mostrar {
+        display: block;
+    }
+    button#next {
+        margin-top: 10px;
+    }
+    button#pagar {
+        margin: 15px 0;
+        border-radius: 25px;
+    }
+    #verResumen {
+        margin: 10px;
+        width: 175px;
+        height: 44px;
+    }
+    #cancelarButton {
+        margin-top: 10px;
+    }
+    #contenedorPagina {
+        margin-bottom: 100px;
+    }
+    button#pagar[disabled] {
+        display: none !important;
+    }
+}
+@media only screen and (min-width: 768px) and (max-width: 1268px) {
+    #next {
+        margin-top: 10px;
+    }
+    #cancelarButton {
+        margin-top: 10px;
+    }
+}
+.form-group.form-floating .form-control:not(:placeholder-shown) + label,
+.form-group.form-floating .form-control.focused + label,
+.form-group.form-floating .form-control:focus + label,
+.form-group.form-floating .form-select:focus ~ label {
+background-image: linear-gradient(to bottom, #fafafa 55%, white 45%);
+}
+
+.form-floating > .form-select ~ label {
+background-image: linear-gradient(to bottom, #fafafa 55%, white 45%);
+
+}
+.counter {
+    display: flex;
+    align-items: center;
+    /* border: 1px solid #ccc;
+    border-radius: 5px; */
+    width: fit-content;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.counter button {
+    background: none;
+    border: none;
+    font-size: 22px;
+    padding: 5px 10px;
+    cursor: pointer;
+    color: navy;
+    font-weight: 900;
+}
+
+.counter-input {
+    width: 50px;
+    text-align: center;
+    font-size: 18px;
+    border: 1px solid #C5C5C5;
+    border-radius: 6px;
+    outline: none;
+}
+/* .td-conter{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */
+ .input-error {
+    border: 1px solid red !important;
+ }
+ 

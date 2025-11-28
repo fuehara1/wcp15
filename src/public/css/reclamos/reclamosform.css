@@ -1,0 +1,17 @@
+.dvsep{height:40px;}.dvsep20{height:20px;}.hReq{font-weight:bold;color:red !important;}
+.sidebar-nav{display:none;}
+#inputsFiltrosTxt{margin-bottom:20px;margin-left:15px;}.spFiltroTXT{font-weight:bold;padding-left:15px;padding-right:5px;}
+.spTN{background-color:#E3E4E4;color:black;margin-left:10px;margin-right:10px;}.tblMovimientos{background-color:#F4F4F4;color:#15539B;width:100%;}.trHeaderMovimientos{background-color:#DBDBDB;color:#393939;font-weight:bold;}.tdHeaderMovimientos{padding:5px;}.tdMovimientos{font-weight:bold;padding:5px;border-bottom:1px dashed #D5D5D5;}
+/*.control-label{text-align:right;}
+#fdesde{max-width:110px;background-color:white;}
+#fhasta{max-width:110px;background-color:white;}*/
+.control-label {text-align:right;font-size:0.80em;padding:1px;}
+#fdesde {max-width:100% !important;background-color:white;}
+#fhasta {max-width:100% !important;background-color:white;}
+.thCab{cursor:pointer;}
+#page-wrapper{margin:0 auto;width:100%;min-height:447px !important;}
+.btn-gris{
+/*background-color: #eee !important;*/
+background-color: #d2d4d1 !important;
+border-color: #d2d4d1 !important;color:#636b6f !important;
+}

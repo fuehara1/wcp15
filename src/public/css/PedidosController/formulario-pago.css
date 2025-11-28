@@ -1,0 +1,36 @@
+.alert.mensaje{
+	 font-weight:bold;
+	 font-size:12px;
+	 color:red; 
+}
+.spReq{
+	color:red;
+	font-weight:bold;
+	font-size:19px;
+	margin-left:5px;
+}
+#page-wrapper{  margin: 0 auto;width: 90%;}
+#msgLoading{text-align:left !important;}
+
+#card_holder_name{
+	text-transform : uppercase; 
+} 
+
+.alert-info {
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+.mercadopago-button {
+	font-size: 0.875em;
+	line-height: 2.7142857142857144;
+	background:  var(--color-correo-primary) !important;
+	border-radius: var(--bs-border-radius-pill);
+	color:  var(--color-correo-secondary) !important;
+	cursor: pointer;
+	border: 2px solid var(--bs-btn-border-color);
+	font-family: "Gilroy-Regular";
+	font-weight: 600;
+	padding-right: 1.2rem;
+	padding-left: 1.2rem;
+}

@@ -1,0 +1,18 @@
+<svg width="53.166000000000004" height="9.202" xmlns="http://www.w3.org/2000/svg">
+
+ <g>
+  <title>background</title>
+  <rect fill="none" id="canvas_background" height="602" width="802" y="-1" x="-1"/>
+ </g>
+ <g>
+  <title>Layer 1</title>
+  <g id="Capa_3">
+   <g id="fondo"/>
+  </g>
+  <g id="iconos_y_viñetas"/>
+  <g id="texto">
+   <path id="svg_1" fill="#FFC82E" d="m52.583,9.202l-52,0c-0.32,0 -0.583,-0.263 -0.583,-0.583l0,-8.036c0,-0.321 0.263,-0.583 0.583,-0.583l52,0c0.321,0 0.583,0.262 0.583,0.583l0,8.036c0,0.32 -0.262,0.583 -0.583,0.583z"/>
+   <text font-weight="bold" transform="matrix(0.282316, 0, 0, 0.282316, -41.1954, -4.53773)" xml:space="preserve" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="24" id="svg_19" y="40.18193" x="149.59838" stroke-opacity="null" stroke-width="0" stroke="null" fill="#254889">Generar rótulos</text>
+  </g>
+ </g>
+</svg>

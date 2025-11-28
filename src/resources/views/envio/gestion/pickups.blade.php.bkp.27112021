@@ -1,0 +1,63 @@
+<!-- Current Pickups -->
+<div class="panel panel-default">
+    <div class="panel-heading">
+       Pickup
+    </div>
+    <div class="panel-body">
+      <div class="table-responsive" id="contenedor_tabla_pickup" >
+
+         <table class="table table-striped envio-table">
+            <thead class="cabeceratabla"> 
+               <th>&nbsp;</th>
+               <th>N° Oferta</th>
+               <th>Estado</th>
+               <th>Fecha Próxima</th>
+               <th>Precio</th>
+               
+            </thead>
+            <tbody>
+               @foreach ($pickups as $pickup)
+               <tr>
+                  <td class="id-envio">
+                     <div class="row">
+                        @if($pickup->ESTADO == 'Cancelado')
+                           <div style="float:left;margin-left:1px;margin-right:8px;">
+                           <button style="float:left;" type="button" class="btn btn-gris btn-xs btn-hover-azul" alt="Borrar" title="Borrar" disabled>
+                              <i class="fa fa-btn fa-trash"></i>
+                           </button>
+                        @else
+                           <button style="float:left;" type="button" onclick="cancelar_pickup( '{{ $pickup->id_pedido }}', '{{ $pickup->cliente }}', '{{ $pickup->numero_oferta }}', '{{ substr($pickup->fechaProximoPickup,0,10) }}', '{{ $pickup->materialSAPPickUp }}' );" class="btn btn-gris btn-xs btn-hover-azul" alt="Borrar" title="Borrar" >
+                              <i class="fa fa-btn fa-trash"></i>
+                           </button>
+                        @endif   
+                        </div>
+                     </div>
+                  </td>
+                  <td class="table-text"><div>{{ $pickup->numero_oferta }}</div></td>
+                  <td class="table-text"><div>{{ $pickup->ESTADO }}</div></td>
+                  <td class="table-text"><div>{{ $pickup->fechaProximoPickup }}</div></td>
+                  <td class="table-text"><div>{{ $pickup->montoPickUP }}</div></td>
+                  
+                                 
+               </tr>
+               @endforeach 
+            </tbody>
+         </table>
+
+      </div>
+    </div>
+</div>
+
+
+
+{{-- $pickups:1 [▼
+  0 => {#641 ▼
+    +"cliente": "0000550137"
+    +"numero_oferta": "000000011111"
+    +"id_pedido": 19000
+    +"fechaProximoPickup": "2021-11-10"
+    +"montoPickUP": "1000"
+    +"materialSAPPickUp": "prueba"
+    +"ESTADO": null
+  }
+] --}}

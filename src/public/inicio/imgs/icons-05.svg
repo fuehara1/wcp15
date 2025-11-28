@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
+	<!ENTITY ns_flows "http://ns.adobe.com/Flows/1.0/">
+	<!ENTITY ns_extend "http://ns.adobe.com/Extensibility/1.0/">
+	<!ENTITY ns_ai "http://ns.adobe.com/AdobeIllustrator/10.0/">
+	<!ENTITY ns_graphs "http://ns.adobe.com/Graphs/1.0/">
+]>
+<svg version="1.1" id="Layer_1" xmlns:x="&ns_extend;" xmlns:i="&ns_ai;" xmlns:graph="&ns_graphs;"
+	 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:a="http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/"
+	 x="0px" y="0px" width="34.416px" height="34.5px" viewBox="0 0 34.416 34.5" style="enable-background:new 0 0 34.416 34.5;"
+	 xml:space="preserve">
+<g id="iconos_y_viñetas">
+	<g>
+		
+			<rect x="0.636" y="0.642" style="fill:none;stroke:#FFFFFF;stroke-width:1.2627;stroke-miterlimit:10;" width="33.161" height="33.165"/>
+		<g>
+			<g>
+				<path style="fill:#254889;" d="M21.629,8.216h-1.614l0,0h-9.088v2.716H8.078v1.573h2.849v3.372h1.306
+					c0.254,0.718,0.939,1.234,1.742,1.234c0.804,0,1.488-0.516,1.742-1.234h4.734c0.254,0.718,0.938,1.234,1.741,1.234
+					c0.804,0,1.488-0.516,1.742-1.234h1.252v-4.032L21.629,8.216z M13.975,15.538c-0.15,0-0.273-0.123-0.273-0.273
+					c0-0.151,0.123-0.274,0.273-0.274c0.151,0,0.273,0.123,0.273,0.274C14.248,15.415,14.125,15.538,13.975,15.538L13.975,15.538z
+					 M19.228,14.304h-3.676c-0.325-0.531-0.91-0.886-1.577-0.886c-0.602,0-1.138,0.29-1.475,0.737v-1.65h2.776v-1.573H12.5V9.79
+					h6.728V14.304z M20.801,9.789h0.167l1.561,1.591h-1.728V9.789z M22.192,15.538c-0.15,0-0.272-0.123-0.272-0.273
+					c0-0.151,0.122-0.274,0.272-0.274s0.273,0.123,0.273,0.274C22.467,15.415,22.345,15.538,22.192,15.538L22.192,15.538z
+					 M23.612,14.086c-0.338-0.408-0.85-0.668-1.42-0.668c-0.555,0-1.053,0.247-1.393,0.636v-1.101h2.812V14.086L23.612,14.086z"/>
+				<rect x="8.078" y="13.886" style="fill:#254889;" width="2.113" height="1.573"/>
+				<path style="fill:#254889;" d="M3.793,4.85v20.554h8.866v2.621h-2.36v1.572h13.834v-1.572h-2.346v-2.621h8.853V4.85H3.793z
+					 M20.214,28.023h-5.981v-2.621h5.981V28.023z M29.065,23.83H5.367v-3.729h23.698V23.83z M29.065,18.529H5.367V6.422h23.698
+					V18.529z"/>
+				<path style="fill:#254889;" d="M17.217,21.068c-0.412,0-0.807,0.361-0.787,0.785c0.02,0.428,0.346,0.787,0.787,0.787
+					c0.411,0,0.806-0.361,0.786-0.787C17.983,21.43,17.657,21.068,17.217,21.068L17.217,21.068z"/>
+			</g>
+		</g>
+	</g>
+</g>
+<g id="texto">
+</g>
+</svg>

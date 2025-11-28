@@ -1,0 +1,23 @@
+.spAclaracion{font-weight:bold;font-size:16px;text-align:center;color: #ad1254;}
+.spOtrosArchivos{color: gray;font-weight:bold;font-size:16px;}
+.dvSteps{/*border:4px solid #a1a1a1;*/margin-top:1px;padding:7px;}
+.spSteps{font-size:18px !important;}
+.spFilaError {font-weight:bold;}
+.spErrorTitle{color:red;font-weight:bold;font-size:19px;}
+.dvSteps{/*border-radius:8px;border-width:3px;border-color:#a9a9a9;*/margin-bottom:30px;}
+.btn-success{white-space:normal;}
+#page-wrapper{margin: 0 auto;width: 90%;}
+.spReq{color:red;font-weight:bold;font-size:19px;margin-left:5px;}
+.dv-comment{margin-top:40px;}
+.dv-comment-files{margin-top:25px;}
+.sub-dv-comment-l{text-align:left;}
+.sub-dv-comment-c{text-align:center;}
+.sub-dv-comment-files{text-align:center;}
+.spn-numerito-grande{
+	color: #ffc72c;
+	font-size: 2.4em;
+}
+.dvsep_commentmas{height:20px;}
+.control-label-header{background-color:#245397;color:white;}
+.control-label{font-weight:normal;}
+.spImportantComment{font-weight:bold;display:inline;}

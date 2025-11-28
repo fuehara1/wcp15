@@ -1,0 +1,280 @@
+/**
+ * JS Generico con varias funciones	
+ * @author Pablo Caraballo
+ * @since 2015-04-15
+ * @created 2015-04-15
+ * @version 1.0.0
+ * @modifications
+ *
+*/
+/*
+ @function fnValidaCuil
+ @example:
+ $("#cuil").keyup(function(){ 
+	fnValidaCuil(); 
+ });			
+ $("#cuil").blur(function(){	
+	if ($("#cuil").val().length > 0 && $("#cuil").val().length < 11){
+		$('#alerta2').show();
+		$('#alerta3').hide();
+		$('#cuilok').val('no');
+	}	else	{
+				fnValidaCuil();
+				}
+ });
+*/
+function fnValidaCuil(id_cuil,id_alerta2,id_alerta3,id_cuilok){
+	//PERMITE DEFINIR ID DISTINTOS
+	if (id_cuil == undefined || id_cuil == "") id_cuil = 'cuil';
+	if (id_alerta2 == undefined || id_alerta2 == "") id_alerta2 = 'alerta2';
+	if (id_alerta3 == undefined || id_alerta3 == "") id_alerta3 = 'alerta3';
+	if (id_cuilok == undefined || id_cuilok == "") id_cuilok = 'cuilok';
+
+	
+	
+	if ( !Number($("#" + id_cuil).val()) ) {
+		$('#' + id_alerta2).show();
+		$('#' + id_alerta3).hide();
+		$('#' + id_cuilok).val('no');
+	} else 	{
+		
+
+				/* ----------- Validacion de CUIL --------------*/
+				if (!/^([0-9])*$/.test($("#" + id_cuil).val())){return false;}
+				var ancho =$("#" + id_cuil).val();
+				if ((ancho.length) == 0) {
+					$('#' + id_alerta2).hide();
+					$('#' + id_alerta3).hide();
+					return false;
+				}		
+				if ((ancho.length) < 11) {
+					$('#' + id_alerta2).hide();
+					$('#' + id_alerta3).hide();
+				}	else	{
+								var cuit= $("#" + id_cuil).val();
+								var vec= Array(10);
+								esCuit=false;
+								cuit_rearmado="";
+								errors = '';
+								for (i=0; i < cuit.length; i++) {   
+									caracter=cuit.charAt( i);
+									if ( caracter.charCodeAt(0) >= 48 && caracter.charCodeAt(0) <= 57 ){
+										cuit_rearmado +=caracter;
+									}
+								}
+								cuit=cuit_rearmado;
+								x=i=dv=0;
+								// Multiplico los d?gitos.
+								vec[0] = cuit.charAt(  0) * 5;
+								vec[1] = cuit.charAt(  1) * 4;
+								vec[2] = cuit.charAt(  2) * 3;
+								vec[3] = cuit.charAt(  3) * 2;
+								vec[4] = cuit.charAt(  4) * 7;
+								vec[5] = cuit.charAt(  5) * 6;
+								vec[6] = cuit.charAt(  6) * 5;
+								vec[7] = cuit.charAt(  7) * 4;
+								vec[8] = cuit.charAt(  8) * 3;
+								vec[9] = cuit.charAt(  9) * 2;
+											
+								// Suma cada uno de los resultado.
+								for( i = 0;i<=9; i++) {
+									x += vec[i];
+								}
+								dv = (11 - (x % 11)) % 11;
+								if ( dv == cuit.charAt( 10) ) {
+									esCuit=true;
+								}
+								if ( !esCuit ) {
+									$('#' + id_alerta2).show();
+									$('#' + id_alerta3).hide();
+									$('#' + id_cuilok).val('no');
+								}else{
+									$('#' + id_alerta2).hide();
+									$('#' + id_alerta3).show();
+									$('#' + id_cuilok).val('si');
+								}
+							};
+				
+			}
+	
+	
+	
+	return false;
+}
+function on_error_session(XMLHttpRequest, textStatus, errorThrown){ 
+if ((XMLHttpRequest.responseText.indexOf('No se encuentra logueado en la aplicaci') != -1) || (XMLHttpRequest.responseText.indexOf('TokenMismatchException') != -1)) { 
+	alert('Su sesion ha vencido'); window.location.href = window.location.pathname; return false; 
+}
+alert("Error en proceso, intentelo nuevamente"); /*alert(XMLHttpRequest); alert(textStatus); alert(errorThrown);*/ 
+}
+function validar_alfa(valor){
+	var ralfa = new RegExp("[^0-9 A-Z a-z ñ Ñ á é í ó ú Á É Í Ó Ú \n\r\., _-]");
+	var rvalor =  valor.match(ralfa);          
+    if (rvalor!=null )
+		return false;
+    else
+		return true;	
+}
+function validar_alfaPlus(valor){
+	var ralfa = new RegExp("[^0-9 A-Z a-z ñ Ñ á é í ó ú Á É Í Ó Ú / \n\r\., _-]");
+	var rvalor =  valor.match(ralfa);         
+    if (rvalor!=null )
+		return false;
+    else
+		return true;	
+}
+function validar_letras(valor){
+	var rletras = new RegExp("[^A-Z a-z ñ Ñ á é í ó ú Á É Í Ó Ú \n\r\., _-]");
+	var rvalor =  valor.match(rletras);       
+    if (rvalor!=null )
+		return false;
+    else
+		return true;	
+}
+function validar_numero(valor){
+	var rnum = new RegExp("[^0-9 \. ]");
+	var rvalor =  valor.match(rnum);
+    if (rvalor!=null ){
+		return false;	    
+    } else {
+      if (valor == "." || valor.split(".").length > 2)
+      return false; 
+      else
+      return true;	    
+	}
+}
+function validar_numero2(valor){
+	var rnum = new RegExp("[^0-9]");
+	var rvalor =  valor.match(rnum); 
+    if (rvalor!=null)
+		return false;
+    else
+		return true;
+}
+function cleanObj(fields,focusid,extra){
+	var vfields = fields.split(",");
+	for (var i=0;i<vfields.length;i++) document.getElementById(vfields[i]).value = "";
+	if (extra != undefined) eval(extra);
+	if (focusid != undefined && focusid != "") document.getElementById(focusid).focus();
+}
+function cleanModal(idmodal){
+if (idmodal == undefined) idmodal = "divModal"; $("#"+idmodal).html("");
+}
+//TRIM Firefox 2
+function myTrim(x) {
+	if (x == null) x = "";
+	return x.replace(/^\s+|\s+$/gm,'');
+}
+function validarMail(idemail){
+   if (idemail == undefined) idemail = "email";
+   var mail = myTrim( $('#'+idemail).val() );   
+   if( mail == '' || typeof( mail ) == "undefined" ){ 
+		return false;  
+   }
+   var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+   var validacionMail = emailReg.test( mail );	
+	if(validacionMail){
+		return true;
+	}else {
+		return false;
+	}
+}
+/*FUNCIONES MODALES DE ALTERTAS Y CONFIRMS*/
+/*
+DEBEN DE EXISTIR LOS SIGUIENTES ELEMENTOS:
+  <!-- MODALS GENERICOS -->
+  <!--div class="modal fade" id="myModalGenerico" role="dialog" el face trae problemas con el loading-->
+  <div class="modal" id="myModalGenerico" role="dialog">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title" id="mensajeModalTitleGen" >Mensaje</h4>
+        </div>
+        <div class="modal-body" id="mensajeModalBodyGen" >
+        </div>
+        <div class="modal-footer" id="mensajeModalFooterGen" >
+		  <button type="button" class="btn btn-default" data-dismiss="modal">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div> 
+  <!-- MODAL LOADING -->
+  <div class="modal" id="modalLoading" role="dialog">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="msgLoading" >Cargando...</h4>
+        </div>
+        <div class="modal-body" id="dvLoading" >
+		</div>
+      </div>
+    </div>
+  </div>
+  <!-- END LOADING-->
+  <!-- END MODALS -->
+*/
+function alert2(mensaje,fxaceptar,hash){
+    var idcuerpo = ((hash!=undefined)&&(hash["idcuerpo"]!=undefined))?hash["idcuerpo"]:"mensajeModalBodyGen";
+	var idmodal = ((hash!=undefined)&&(hash["idmodal"]!=undefined))?hash["idmodal"]:"myModalGenerico";
+	var idbotones = ((hash!=undefined)&&(hash["idbotones"]!=undefined))?hash["idbotones"]:"mensajeModalFooterGen";
+	var idtitle = ((hash!=undefined)&&(hash["idtitle"]!=undefined))?hash["idtitle"]:"mensajeModalTitleGen";
+	var lblTitle = ((hash!=undefined)&&(hash["lblTitle"]!=undefined))?hash["lblTitle"]:"Mensaje";	
+	$("#"+idtitle).html(lblTitle);
+	
+	var lblAceptar = ((hash!=undefined)&&(hash["lblAceptar"]!=undefined))?hash["lblAceptar"]:"Aceptar";
+	var lblCancelar = ((hash!=undefined)&&(hash["lblCancelar"]!=undefined))?hash["lblCancelar"]:"Cancelar";
+	
+	var botones = '';
+	if (fxaceptar == undefined || fxaceptar == "")
+	botones += '<button type="button" class="btn btn-default" data-dismiss="modal">'+lblAceptar+'</button>';	
+	else
+	botones += '<button type="button" class="btn btn-default" onclick="'+ fxaceptar +'" data-dismiss="modal">'+lblAceptar+'</button>';	
+	
+	if ((hash!=undefined)&&(hash["fxCancelar"]!=undefined)){
+		var onclickevento = "";
+		if (hash["fxCancelar"] != " ")
+		onclickevento = ' onclick="' + hash["fxCancelar"] + '" ';
+		botones += '<button type="button" class="btn btn-default" ' + onclickevento + ' data-dismiss="modal">'+lblCancelar+'</button>';
+	}
+	$("#"+idbotones).html(botones);
+	$("#"+idcuerpo).html(mensaje);
+	$("#"+idmodal).modal("show");
+}
+function confirm2(mensaje,fxaceptar,fxcancelar,hash){
+	if (hash == undefined) hash = new Object();
+	if (fxcancelar != undefined) hash["fxCancelar"] = fxcancelar; else hash["fxCancelar"] = " ";
+	alert2(mensaje,fxaceptar,hash);
+}
+function loading(texto,contenido,id){
+	id = (id!=undefined)?id:"modalLoading";
+	texto = (texto!=undefined)?texto:"Cargando...";
+	contenido = (contenido!=undefined)?contenido:"<img src='/img/cajasloading4.gif' />";
+	$("#msgLoading").html(texto);
+	$("#dvLoading").html(contenido);
+	$("#"+id).modal("show");
+}
+
+function loading3(texto,contenido,id,clasecss){
+	id = (id!=undefined)?id:"modalLoading";
+	texto = (texto!=undefined)?texto:"";
+	contenido = (contenido!=undefined)?contenido:"<img src='/img/cajasloading4.gif' />";
+	$("#msgLoading").addClass(clasecss);
+	$("#msgLoading").html(texto);
+	$("#dvLoading").html(contenido);
+	$("#"+id).modal("show");
+}
+
+function unloading(id){
+	id = (id!=undefined)?id:"modalLoading";
+	$('#'+id).delay(500).fadeOut('1200',function(){
+		
+			$("#"+id).modal("hide");
+		
+		});
+}
+function logout(accion){
+	if (accion == undefined) accion = "logout";
+	window.location.href = "/" + accion;
+}
+function goto(url){ window.location.href = url; }

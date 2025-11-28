@@ -1,0 +1,9 @@
+services:
+  php:
+    build: .
+    image: mi_correo_image
+    container_name: mi_correo_container
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html

@@ -1,0 +1,11 @@
+.bodyApp{
+	/*background:url(/front/images/fondot3.jpg) no-repeat center center fixed !important; 
+	background-size:cover !important;*/
+	background-color: white;
+}
+.clsterminosycondiciones{ vertical-align: middle; }
+.clsterminosycondicionesimg{ vertical-align: middle; }
+#div_captcha_container{width: 100px !important;}
+#image_captcha{width: 120px !important;}
+.spCopyPasteCaptcha{font-size:13px;}
+#captcha{width:100px;}

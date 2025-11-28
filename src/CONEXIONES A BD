@@ -1,0 +1,21 @@
+CONEXIONES A BD
+
+PAQAR 2 DESA
+conexion: 10.1.12.174
+bd: ECOM
+
+PAQAR 2 TEST
+conexion: b1842zacs0177
+bd: ECOM
+
+MICORREO DESA
+conexion: b1842zacs0106
+bd: WCP_SERV
+
+MICORREO TEST
+conexion: b1842zacs0104
+bd: WCP_SERV
+
+MICORREO PROD
+conexion: b1842zacs0109
+bd: WCP_SERV

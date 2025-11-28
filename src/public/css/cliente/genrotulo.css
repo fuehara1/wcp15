@@ -1,0 +1,10 @@
+.dvsep{height:40px;}.dvsep20{height:20px;}.control-label{text-align:right;}
+.hReq{font-weight:bold;/*color:red !important;*/color:gray !important;}#page-wrapper{margin: 0 auto;width:90%;}
+.spReq{color:red;font-weight:bold;font-size:19px;margin-left:5px;}.spReqs{color:red;font-weight:bold;font-size:19px;margin:0px !important;width:1px;padding: 0px !important;}
+#portapdf {
+    width: 500px;
+    height: 700px;
+    border: 1px solid #484848;
+    margin: 0 auto;
+}
+

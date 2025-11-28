@@ -1,0 +1,27 @@
+.pagesDiv{text-align: center;}
+.pageNroClick{margin-left:5px;margin-right:5px;cursor:pointer;font-weight:bold;}
+.pageNro{text-decoration:underline;}
+.pageNroClickActual{margin-left:5px;margin-right:5px;}
+.thHeaderGrid{cursor:pointer;}
+.table-text-button {width:50px !important;}
+.spTN{
+	background-color:#E3E4E4;
+	color:black;
+	margin-left:10px;
+	margin-right:10px;
+}
+.tblMovimientos{background-color:#FAC32D;color:#15539B;width:100%;}
+.trHeaderMovimientos{background-color:#15539b;color:#fac32d;font-weight:bold;}
+.tdHeaderMovimientos{padding:5px;}
+.trMovimientos{}
+.tdMovimientos{font-weight:bold;padding:5px;border-bottom:1px dashed #15539d;}
+.spCancelado{font-weight:bold;}
+.dvsep{height:40px;}.dvsep20{height:20px;}.control-label{text-align:right;}.hReq{font-weight:bold;color:red !important;}
+#fdesde{/*max-width:110px;*/background-color:white;}
+#fhasta{/*max-width:110px;*/background-color:white;}
+.sidebar-nav{display:none;}
+#page-wrapper{margin-left:0px !important;}
+#inputsFiltrosTxt{margin-bottom:20px;margin-left:15px;}
+.spFiltroTXT{font-weight:bold;padding-left:15px;padding-right:5px;}
+.envio{min-height:478px;}
+.col-sm-1.control-label{font-size:0.8em;padding:1px;}

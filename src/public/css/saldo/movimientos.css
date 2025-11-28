@@ -1,0 +1,12 @@
+.dvsep{height:40px;}.dvsep20{height:20px;}.control-label{text-align:right;}.hReq{font-weight:bold;color:red !important;}
+#fdesde{background-color:white;}
+#fhasta{background-color:white;}
+.sidebar-nav{display:none;}
+#page-wrapper{margin-left:0px !important;}
+.pagesDiv{text-align: center;}
+.pageNroClick{margin-left:5px;margin-right:5px;cursor:pointer;font-weight:bold;}
+.pageNro{text-decoration:underline;}
+.pageNroClickActual{margin-left:5px;margin-right:5px;}
+.table-text-button {width:50px !important;}
+.thHeaderGrid{cursor:pointer;}
+/* #fhasta{max-width:110px;background-color:white;} */

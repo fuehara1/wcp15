@@ -1,0 +1,69 @@
+.form-archivar{
+    float: left;
+    margin-left: 5px;
+}
+
+.form-eliminar{
+    float: left;
+    margin-left: 5px;
+}
+
+.form-activar{
+    float: left;
+    margin-left: 5px;
+}
+
+.sidebar{margin-top:1px;}
+.navbar{margin-bottom:0px !important; }
+.color{background-color:rgba(0,0,0,0.03);}
+ #envio-origen-sucursal-check, #envio-destino-direccion-check, #envio-direccion-facturacion-check {height:20px;} 
+.col-sm-1.checkbox{ width:2%; margin-left: 15px; };
+
+
+.ERR{color:red;}
+.envio body{padding:10px;}
+.envio #panel3 input{width:35%;}
+.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {padding-top:2px;padding-bottom:2px;line-height:1.6;vertical-align:top;font-size:12px;border-top:1px solid #ddd;}
+
+.cfooter {text-align:center;margin-top:5px;}
+
+
+/* Menu dropdown */
+@media (max-width: 700px){
+
+	.dropdown-toggle {
+		background-color: white;
+	}
+	
+	.dropdown-toggle > a{
+		color: #777;
+	}
+	
+	.navbar-toggle .navbar-default .navbar-nav>li>a, .navbar-toggle .navbar-default .navbar-text {
+		color: #777;
+	}
+	.navbar-toggle .navbar-default .navbar-nav > li > a {
+		color: #777;
+	}
+		
+	.navbar-default .navbar-nav>li>a, .navbar-default .navbar-text {
+		color: #777;
+	}
+
+
+	.navbar-default .navbar-nav>li>a:focus, .navbar-default .navbar-nav>li>a:hover{
+		color: #777;
+	}
+	
+	
+	#lnkenvio {
+		background-color: gray;
+	}
+	
+	img.site-logo.image-style-none.imgLogoCorreo1{
+		/* margin-left: -20% !important;
+        */
+	}
+	
+}
+/* Fin Menu dropdown */

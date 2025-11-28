@@ -1,0 +1,56 @@
+#page-wrapper{margin: 0 auto;width: 90%;}
+.lblCommentPestania{color:#666;font-weight:normal;margin-bottom:35px;border-bottom-color:#666;border-bottom-style:solid;border-bottom-width:1px;padding-bottom:8px}
+.lblCommentPWD{color:#666;font-weight:normal;margin-bottom:20px;}
+.h1tituloMisdatos{margin-bottom:0px;margin-left:25px;}
+
+.col-sm-offset-6.col-sm-6.boton-baja {
+    float: right;
+    position: relative;
+    padding-left: 195px;
+    margin-top: -90px;
+    height: 50px;
+}
+
+.col-sm-offset-6.col-sm-6.boton-modificacion {
+    float: right;
+    position: relative;
+    padding-left: 0px;
+    margin-top: 10px;
+    height: 90px;
+}
+
+
+input.pickup-activo[type=checkbox] {
+    display: block;
+}
+
+input.pickup-activo[type=checkbox] {
+    display: inline;
+}
+span.datosSucursal {
+    font-size: 10px;
+    margin-top: -6px;
+    margin-left: 10px;
+    display: block;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+}
+
+.map {
+    height: 400px;
+    width: 60%;
+    margin-bottom: 20px;
+     margin-left: 26%;														
+}
+
+.encabezado .col-sm-3 {
+    margin-left: 7%;
+}
+
+
+.showMap{
+    display:none;
+}

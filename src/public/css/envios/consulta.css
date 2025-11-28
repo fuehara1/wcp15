@@ -1,0 +1,11 @@
+.dvsep{height:40px;}.dvsep20{height:20px;}.control-label{text-align:right;}.hReq{font-weight:bold;color:red !important;}
+#fdesde{/*max-width:110px;*/background-color:white;}
+#fhasta{/*max-width:110px;*/background-color:white;}
+.sidebar-nav{display:none;}
+#page-wrapper{margin-left:0px !important;}
+#inputsFiltrosTxt{margin-bottom:20px;margin-left:15px;}
+.spFiltroTXT{font-weight:bold;padding-left:15px;padding-right:5px;}
+.col-sm-1.control-label {
+    font-size: 0.8em;
+    padding: 1px;
+}

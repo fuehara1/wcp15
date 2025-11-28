@@ -1,0 +1,7 @@
+PASOS para armar tu entorno local:
+
+1. Instalar Docker Desktop (no funciona en Windows 11 Home)
+
+2. descargá el repo http://gitlab.correo.local/wcp/wcp15.git 
+
+3. ejecutar run.bat

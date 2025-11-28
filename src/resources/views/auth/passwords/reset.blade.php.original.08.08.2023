@@ -1,0 +1,77 @@
+@extends('layouts.app')
+@section('content')
+<style>
+.bodyApp{background:url(/front/images/fondot3.jpg) no-repeat center center fixed;background-size:cover;}
+</style>
+<div class="container">
+    <div class="row" style="min-height:447px;">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-default paneldefaultminH" style="margin-top:25px !important;" >
+                <div class="panel-heading" style="padding-left:0px;" >
+					<span class="fa fa-fw" style="font-size:3em;vertical-align:middle;color:#aaa"></span>
+					<span id="spleyendaform" ></span>
+				</div>
+                <div class="panel-body">
+                    @if (isset($msg) && $msg != "")
+                        <div class="alert alert-warning">
+                            {{ $msg }}
+                        </div>
+                    @endif
+                    <form class="form-horizontal" role="form" method="POST" action="{{ url('/resetforgotmail') }}">
+                        {{ csrf_field() }}
+                        <input type="hidden" name="token" value="<?php if (isset($token)) echo $token; ?>">
+                        <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
+                            <label for="email" class="col-md-4 control-label">Correo electrónico</label>
+                            <div class="col-md-6">
+                                <input id="email" type="email" class="form-control" name="email" <?php if (isset($email)) echo "readonly"; ?> value="<?php if (isset($email)) echo $email; ?>" required autofocus>
+
+                                @if ($errors->has('email'))
+                                    <span class="help-block">
+                                        <strong>{{ $errors->first('email') }}</strong>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group{{ $errors->has('password') ? ' has-error' : '' }}">
+                            <label for="password" class="col-md-4 control-label">Contrase&ntilde;a</label>
+                            <div class="col-md-6">
+                                <input id="password" type="password" class="form-control" name="password" maxlength="20" required />
+                                @if ($errors->has('password'))
+                                    <span class="help-block">
+                                        <strong>{{ $errors->first('password') }}</strong>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group{{ $errors->has('password_confirmation') ? ' has-error' : '' }}">
+                            <label for="password-confirm" class="col-md-4 control-label">Confirmar contrase&ntilde;a</label>
+                            <div class="col-md-6">
+                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" maxlength="20" required />
+                                @if ($errors->has('password_confirmation'))
+                                    <span class="help-block">
+                                        <strong>{{ $errors->first('password_confirmation') }}</strong>
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4 text-right">
+                                <button type="submit" class="btn btn-primary" id="btnsubmitreseteo" ></button>
+                            </div>
+                        </div>
+						<input type="hidden" id="botonreseteo" name="botonreseteo" value="<?php if ( (isset($botonreseteo)) && ($botonreseteo != "") ) echo $botonreseteo; else echo "Reiniciar contrase&ntilde;a"; ?>" />
+						<input type="hidden" id="leyendaform"  name="leyendaform"  value="<?php if ( (isset($leyendaform)) && ($leyendaform != "") ) echo $leyendaform; else echo "Reiniciar contrase&ntilde;a"; ?>" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+$(document).ready(function($){
+	$('#btnsubmitreseteo').html($("#botonreseteo").val());
+	$('#spleyendaform').html($("#leyendaform").val());
+});
+//V20180729GC
+</script>
+@endsection
